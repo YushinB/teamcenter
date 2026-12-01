@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 2: Item, Item Revision, Dataset</title>
+<link rel="stylesheet" href="../assets/style.css"></head>
+<body><main>
+<div class="kicker">Teamcenter Associate · Section 1 · Author/designer starting tasks</div>
+<h1>Lesson 2: The three-level box: Item, Item Revision, Dataset</h1>
+<p class="lede">Goal: in about 15 minutes, name the three building blocks every Teamcenter object hangs from, and locate each one in your live system. Everything later (workflows, BOMs, release) is built on this. Exam link: <em>Identify starting tasks for an author/designer</em> and <em>Work with data and relations</em> (<a href="../cert_guide.pdf">exam guide</a>, Teamcenter Associate page).</p>
+
+<h2>1. The idea</h2>
+<p>Teamcenter stores product data in a database, not in loose files. Instead of a folder of <code>bracket_v2_final.prt</code>, you get a structured package:</p>
+<table>
+<tr><th>Level</th><th>What it is</th><th>Example</th></tr>
+<tr><td><b>Item</b></td><td>A package for one thing (a part, an assembly, a document). It holds all stages of that thing.</td><td><code>000580</code></td></tr>
+<tr><td><b>Item Revision</b></td><td>One development stage of the Item. An Item can have several.</td><td><code>000580/A</code>, <code>000580/B</code></td></tr>
+<tr><td><b>Dataset</b></td><td>The actual data inside a revision, such as a CAD part file.</td><td>an NX part file</td></tr>
+</table>
+<p class="note">Source: TU Darmstadt, <a href="https://www.iim.maschinenbau.tu-darmstadt.de/CAD-Tutorial/2_basics_in_teamcenter/7_creating_a_new_item/index.en.html">Creating a new item</a>. This is a university tutorial based on the rich client, so icons and menus differ from Active Workspace; the concepts are the same.</p>
+
+<h2>2. Identity: ID versus name</h2>
+<ul>
+<li>The <b>Item ID</b> identifies an item exactly within the database; each ID is used once.</li>
+<li>The <b>Item Name</b> is for humans: not unique, and changeable.</li>
+<li>The revision letter (A, B, C...) is added to the ID, as in <code>000580/A</code>.</li>
+</ul>
+<p>Same source as above. Rule of thumb for the exam: <em>unique and permanent = ID; friendly and editable = name.</em></p>
+
+<h2>3. Do it in your live system</h2>
+<ul class="tasks">
+<li><label><input type="checkbox"> Log in to Active Workspace and search for any existing part. Open it.</label></li>
+<li><label><input type="checkbox"> Find its Item ID, Name, and revision letter on the Overview/Info page. Which is which?</label></li>
+<li><label><input type="checkbox"> Find the datasets attached to that revision (look for a files or attachments area). Note their type.</label></li>
+<li><label><input type="checkbox"> Edit the Name or Description of a revision you own (<a href="https://support.sw.siemens.com/en-US/okba/PL8706781/How-to-change-Name-and-Description-for-Item-Revision-using-Active-Workspace/index.html">Siemens support steps</a>: open the revision, Edit, Start Edit, change the field, Save). Only do this on a test object, not production data.</label></li>
+</ul>
+<p>Tell me what you see. Layouts differ by version, and your site may add rules (required fields, different ID formats).</p>
+
+<h2>4. Retrieval check (answer from memory)</h2>
+<div id="quiz"></div>
+<script type="application/json" id="quiz-data">
+[
+ {"q":"Which level of the hierarchy holds a CAD part file?","options":["The Item Revision","The Dataset","The Item itself","The Item Name"],"answer":1,"why":"Datasets contain the actual data, such as a part file; they live inside an Item Revision."},
+ {"q":"Which identifier can safely be reused across different items?","options":["The Item ID","The ID plus revision","The Item Name","The revision letter and ID"],"answer":2,"why":"Names are not unique and can be changed; the Item ID is unique in the database."},
+ {"q":"What does 000580/B tell you?","options":["The second revision of item 000580","The item with name 000580B","Dataset B inside item 000580","The second item named 000580"],"answer":0,"why":"The revision letter is appended to the Item ID, so /B is the second stage of Item 000580."},
+ {"q":"What is the best description of an Item?","options":["One saved file on disk","One stage of a design","One workflow approval step","One package for a thing"],"answer":3,"why":"An Item is a package holding all stages (revisions) of one part, assembly or document."}
+]
+</script>
+<script src="../assets/quiz.js"></script>
+
+<h2>Read next</h2>
+<p>Primary source: Siemens' official <a href="../Siemens-DISW-Xcelerator-Academy-Teamcenter-A-P.pdf">Teamcenter Associate course list</a>; start with "Perform starting tasks for an author/designer". Terms are in the <a href="../reference/teamcenter-glossary.html">Teamcenter glossary</a>. Next lesson (planned): search and open objects in Active Workspace, then how a revision moves through a workflow.</p>
+
+<footer>Stuck, or your screen differs? Ask your teacher (me) any follow-up question: what a term means, why the hierarchy exists, or how your site's setup differs. Tell me what you found in the hands-on steps and your job role, and I'll tune lesson 3.</footer>
+</main></body></html>

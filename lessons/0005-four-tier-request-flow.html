@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 5: How a click travels through the four Teamcenter tiers</title>
+<link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/flow.css"></head>
+<body><main>
+<div class="kicker">Teamcenter Associate · Week 2 preview · Architecture</div>
+<h1>Lesson 5: Follow one click through the four tiers</h1>
+<p class="lede">Goal: in about 10 minutes, name the four tiers, say what runs in each, and explain where time is lost when "Teamcenter feels slow". This is diagram topic 3 of your plan (4-tier architecture). Exam link: the installation and configuration sections of the <a href="../cert_guide.pdf">exam guide</a>. The style is borrowed from the <em>How a Request Travels</em> lesson you liked: press Play and watch one request hop by hop.</p>
+
+<div class="analogy"><b>Software analogy.</b> This is a classic n-tier web app. Client = browser. Web tier = reverse proxy / app gateway. Enterprise tier = stateful worker processes behind a pool manager (like pre-forked workers in a Gunicorn or PHP-FPM pool, except each worker holds a database session). Resource tier = database plus file storage (like Postgres plus an object store).</div>
+
+<h2>1. The four tiers in one table</h2>
+<table>
+<tr><th>Tier</th><th>What lives here</th><th>Question to ask</th></tr>
+<tr><td><b>Client</b></td><td>The user interface: a browser for Active Workspace, or the rich client. Also the FMS client cache (FCC) on the client host.</td><td>Can the user reach the web tier?</td></tr>
+<tr><td><b>Web</b></td><td>Web application server hosting the Teamcenter web tier; passes traffic between client and enterprise tier.</td><td>Is the front door up?</td></tr>
+<tr><td><b>Enterprise</b></td><td>A <b>server manager</b> and a <b>pool</b> of Teamcenter server processes (<code>TcServer</code>) that run the business logic.</td><td>Is there a free server process, and do the rules allow this?</td></tr>
+<tr><td><b>Resource</b></td><td>The database, the file <b>volumes</b>, and the FMS server cache (FSC) that serves them.</td><td>Are data and file access fast?</td></tr>
+</table>
+<p class="note">Sources: the Siemens blog <a href="https://blogs.sw.siemens.com/news/rolls-royce-talks-4-tier/">Rolls Royce Talks 4-Tier</a> confirms the four tier names. The component split (web tier, server manager plus tcserver pool, resource tier with database, volumes and FSC) follows Siemens' older installation documentation, for example the <a href="https://public.dhe.ibm.com/software/plm/partners/teamcenter_2007_install.pdf">Teamcenter 2007 install guide</a>. <b>Caveat:</b> that is an old version. The Active Workspace specifics (its own Gateway, the Solr search index) are not shown here; they get their own lesson in week 2, checked against your Deployment Center and current Siemens docs. The millisecond numbers below are invented for teaching.</p>
+
+<h2>2. Step through one request</h2>
+<p>Scenario: a user opens an Item Revision in Active Workspace. Press <b>Play</b>, or step manually, or click any step name at the bottom. Steps 8 and 9 show what "slow" looks like in two different tiers.</p>
+
+<div class="flow" id="flow">
+<svg viewBox="0 0 900 400" role="img" aria-label="Animated diagram of one request travelling from the client tier through the web tier and enterprise tier to the resource tier and back">
+ <rect class="lane" x="8" y="20" width="184" height="365" rx="8"/><text class="lane-t" x="100" y="42" text-anchor="middle">1 Client</text>
+ <rect class="lane" x="204" y="20" width="184" height="365" rx="8"/><text class="lane-t" x="296" y="42" text-anchor="middle">2 Web</text>
+ <rect class="lane" x="400" y="20" width="240" height="365" rx="8"/><text class="lane-t" x="520" y="42" text-anchor="middle">3 Enterprise</text>
+ <rect class="lane" x="652" y="20" width="240" height="365" rx="8"/><text class="lane-t" x="772" y="42" text-anchor="middle">4 Resource</text>
+ <g class="link"><line x1="100" y1="150" x2="295" y2="150"/><line x1="295" y1="150" x2="520" y2="110"/><line x1="295" y1="150" x2="520" y2="240"/><line x1="520" y1="110" x2="520" y2="240"/><line x1="520" y1="240" x2="772" y2="120"/><line x1="100" y1="150" x2="100" y2="300"/><line x1="100" y1="300" x2="772" y2="290"/></g>
+ <g class="node" data-node="browser"><rect x="35" y="125" width="130" height="50" rx="8"/><text x="100" y="147">Browser</text><text class="sub" x="100" y="163">Active Workspace UI</text></g>
+ <g class="node" data-node="fcc"><rect x="35" y="275" width="130" height="50" rx="8"/><text x="100" y="297">FCC</text><text class="sub" x="100" y="313">file cache on client</text></g>
+ <g class="node" data-node="web"><rect x="230" y="125" width="130" height="50" rx="8"/><text x="295" y="147">Web tier</text><text class="sub" x="295" y="163">app server</text></g>
+ <g class="node" data-node="mgr"><rect x="455" y="85" width="130" height="50" rx="8"/><text x="520" y="107">Server Manager</text><text class="sub" x="520" y="123">owns the pool</text></g>
+ <g class="node" data-node="tc"><rect x="455" y="215" width="130" height="50" rx="8"/><text x="520" y="237">TcServer</text><text class="sub" x="520" y="253">logic + access check</text></g>
+ <g class="node" data-node="db"><rect x="707" y="95" width="130" height="50" rx="8"/><text x="772" y="117">Database</text><text class="sub" x="772" y="133">Items, Revisions</text></g>
+ <g class="node" data-node="vol"><rect x="707" y="265" width="130" height="50" rx="8"/><text x="772" y="287">Volume + FSC</text><text class="sub" x="772" y="303">the actual files</text></g>
+</svg>
+</div>
+<script type="application/json" id="flow-data">
+{"nodes":{"browser":[100,150],"fcc":[100,300],"web":[295,150],"mgr":[520,110],"tc":[520,240],"db":[772,120],"vol":[772,290]},
+"steps":[
+ {"label":"Click","title":"A user clicks \"open\" on an Item Revision","cap":"<p>Everything starts in the <b>client tier</b>. The browser turns the click into a request for that revision's data. Nothing has left the machine yet, so no time has been spent.</p>","hl":["browser"],"path":["browser"],"t":{}},
+ {"label":"Web tier","title":"The request reaches the web tier","cap":"<p>It travels over the network to the <b>web tier</b>, the front door. This tier does not own your data or business rules; it passes traffic between the client and the enterprise tier.</p>","hl":["browser","web"],"path":["browser","web"],"t":{"net":20}},
+ {"label":"Get a process","title":"The server manager hands out a server process","cap":"<p>The <b>server manager</b> keeps a pool of ready <code>TcServer</code> processes. It picks a free one for this request. Pools exist because starting a server process (and its database session) is expensive.</p>","hl":["web","mgr","tc"],"path":["web","mgr","tc"],"t":{"net":20,"proc":10}},
+ {"label":"Logic","title":"TcServer applies the rules","cap":"<p>The assigned <code>TcServer</code> runs the business logic: who is this user, does access control let them read this revision, which revision should be shown? This is where access rules (a later lesson) and revision rules (<a href=\"0004-opening-and-viewing-product-structures.html\">lesson 4</a>) apply.</p>","hl":["tc"],"path":["tc"],"t":{"net":20,"proc":40}},
+ {"label":"Database","title":"TcServer asks the database","cap":"<p>Metadata (Item, Item Revision, properties, relations) is read from the <b>database</b> in the resource tier, and the answer returns to <code>TcServer</code>. Note what is <em>not</em> here: the CAD file itself.</p>","hl":["tc","db"],"path":["tc","db","tc"],"t":{"net":20,"proc":40,"db":40}},
+ {"label":"Respond","title":"The answer travels back up","cap":"<p><code>TcServer</code> sends the metadata through the web tier to the browser. The user already sees the revision's name, status and properties. For files, the response carries what the client needs to ask the file system (a ticket, in FMS terms).</p>","hl":["tc","web","browser"],"path":["tc","web","browser"],"t":{"net":40,"proc":40,"db":40}},
+ {"label":"File","title":"Files come by a separate road: FMS","cap":"<p>Dataset files live in <b>volumes</b>, not the database. The client's <b>FCC</b> (file client cache) fetches them from the <b>FSC</b> (file server cache) on the volume host, without going through the server processes. Step 9 shows why the distance on this road matters.</p>","hl":["browser","fcc","vol"],"path":["browser","fcc","vol","fcc"],"t":{"net":40,"proc":40,"db":40,"file":60}},
+ {"label":"Busy pool","title":"Slow case 1: no free server process","cap":"<p>If every <code>TcServer</code> in the pool is busy (many users, long operations), the request <b>waits</b> before any logic runs. The user sees \"slow\" but the database is fine. This is an enterprise-tier problem: pool sizing and tuning.</p>","hl":["mgr"],"bad":["tc"],"path":["web","mgr"],"t":{"net":40,"proc":440,"db":40,"file":60},"slow":["proc"]},
+ {"label":"Far files","title":"Slow case 2: the volume is far from the user","cap":"<p>If the FSC is on another continent, metadata feels fine while opening a large file crawls. A file server cache near the users shortens the path. Different symptom, different tier.</p>","hl":["fcc"],"bad":["vol"],"path":["fcc","vol"],"t":{"net":40,"proc":40,"db":40,"file":600},"slow":["file"]},
+ {"label":"Recap","title":"Recap: slow where?","cap":"<ul><li>Cannot connect, page never loads: client / web tier.</li><li>Waits before anything happens: enterprise tier (pool).</li><li>Data loads slowly: resource tier database.</li><li>Metadata fast, files slow: FMS (volume / FSC distance).</li></ul>","hl":["browser","web","mgr","tc","db","vol"],"path":["browser"],"t":{"net":40,"proc":40,"db":40,"file":60}}
+]}
+</script>
+<script src="../assets/flow.js"></script>
+
+<h2>3. What to remember for the exam</h2>
+<ul>
+<li>Four tiers: <b>client, web, enterprise, resource</b>.</li>
+<li>Enterprise tier = <b>server manager + pool of TcServer</b>. Resource tier = <b>database + volumes + FSC</b>.</li>
+<li>Metadata goes through the database; files go through <b>FMS</b> (FCC on the client, FSC on the volume host).</li>
+<li>The web tier is a pass-through; the rules are enforced in <code>TcServer</code>.</li>
+</ul>
+
+<h2>4. Hands-on: find the tiers on your live instance</h2>
+<ul class="tasks">
+<li><label><input type="checkbox"> Write down the host name in the Active Workspace URL you use. That is your web tier entry point.</label></li>
+<li><label><input type="checkbox"> Ask your admin (or look in Deployment Center) which hosts run: web tier, server manager, database, volume/FSC. Are any on the same machine?</label></li>
+<li><label><input type="checkbox"> Open an Item that has a CAD file. Which feels slower, the properties or the file? Note it; it points to the tier branch to suspect.</label></li>
+</ul>
+<p>Tell me what you find. I will check it against Deployment Center and correct this lesson where your install differs.</p>
+
+<h2>5. Retrieval check (answer from memory)</h2>
+<div id="quiz"></div>
+<script type="application/json" id="quiz-data">
+[
+ {"q":"Which tier holds the pool of TcServer processes?","options":["Client tier","Web tier","Enterprise tier","Resource tier"],"answer":2,"why":"The enterprise tier runs the server manager and the pool of Teamcenter server processes that execute business logic."},
+ {"q":"Users wait several seconds before anything loads, yet the database is idle. Which is the best first suspect?","options":["Enterprise tier: no free server process","Resource tier: disk full","Client tier: small monitor","Volume: file too large"],"answer":0,"why":"If every pooled TcServer is busy, requests queue before logic runs, so the database stays idle."},
+ {"q":"Where are CAD dataset files normally stored and served from?","options":["Inside the web tier cache","In volumes served by FSC","In TcServer process memory","In the browser only"],"answer":1,"why":"Files live in volumes in the resource tier and are served by the FMS server cache (FSC) to the client's FCC."},
+ {"q":"Item properties open fast but a large file opens slowly for remote users. What is the best fix to suspect?","options":["Add more TcServer processes","Rebuild the database index","Place a file server cache closer to the users","Change the revision rule"],"answer":2,"why":"Metadata and files travel different paths; slow files point to FMS distance, which a nearer FSC addresses."}
+]
+</script>
+<script src="../assets/quiz.js"></script>
+
+<h2>Read next</h2>
+<p>Terms are in the <a href="../reference/teamcenter-glossary.html">terminology reference</a>. Next lesson (planned): Deployment Center and what it installs for each tier, then the Active Workspace add-ons (Gateway, indexing).</p>
+
+<footer>Stuck? Ask your teacher (me): which tier a symptom points to, what FMS does, or how your site differs from this simplified picture.</footer>
+</main></body></html>

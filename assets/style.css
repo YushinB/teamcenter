@@ -1,0 +1,42 @@
+:root{--ink:#1d1f23;--muted:#5c6470;--accent:#00757a;--bg:#fbfaf7;--rule:#dcd8cf;--ok:#1f7a3d;--bad:#a8321f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Georgia,"Iowan Old Style",serif}
+main{max-width:42rem;margin:0 auto;padding:3rem 1.25rem 5rem}
+h1{font-size:2rem;line-height:1.2;margin:.2em 0 .4em}
+h2{font-size:1.2rem;margin:2.2em 0 .5em;border-top:1px solid var(--rule);padding-top:1em}
+.kicker{font:600 .75rem/1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.lede{color:var(--muted);font-size:1.05rem}
+a{color:var(--accent)}
+code,kbd{font:.88em ui-monospace,Consolas,monospace;background:#efece4;padding:.05em .3em;border-radius:3px}
+.note{border-left:3px solid var(--accent);padding:.1em 1em;color:var(--muted);margin:1.2em 0}
+.tasks{list-style:none;padding:0}
+.tasks li{margin:.5em 0}
+.tasks input{margin-right:.6em;transform:scale(1.2)}
+.quiz{margin:1.5em 0}
+.q{margin:1.6em 0}
+.q p{font-weight:600;margin:.3em 0}
+.q button{display:block;width:100%;text-align:left;font:inherit;background:#fff;border:1px solid var(--rule);border-radius:6px;padding:.55em .8em;margin:.35em 0;cursor:pointer}
+.q button:hover:not(:disabled){border-color:var(--accent)}
+.q button.right{border-color:var(--ok);background:#eaf6ee}
+.q button.wrong{border-color:var(--bad);background:#fbece8}
+.q .fb{font-size:.92rem;color:var(--muted);min-height:1.4em;margin:.2em 0}
+.score{font:600 .95rem system-ui,sans-serif}
+footer{margin-top:3rem;border-top:1px solid var(--rule);padding-top:1rem;font-size:.9rem;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border-bottom:1px solid var(--rule);padding:.45em .6em;text-align:left;vertical-align:top}
+th{font:600 .75rem system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+@media print{body{background:#fff;font-size:11pt}.q button{border:1px solid #999}}
+
+/* Step-through diagram (used with stepper.js) */
+.stepper{margin:1.5em 0;border:1px solid var(--rule);border-radius:8px;background:#fff;padding:1em}
+.stepper svg{width:100%;height:auto;display:block}
+.stepper .st{opacity:0;transition:opacity .35s}
+.stepper .st.on{opacity:.45}
+.stepper .st.cur{opacity:1}
+.stepper .cap{min-height:3.6em;margin:.6em 0;font-size:.98rem}
+.stepper .ctl{display:flex;gap:.5em;align-items:center;font:600 .9rem system-ui,sans-serif}
+.stepper .ctl button{font:inherit;padding:.4em .9em;border:1px solid var(--rule);border-radius:6px;background:#fff;cursor:pointer}
+.stepper .ctl button:hover:not(:disabled){border-color:var(--accent)}
+.stepper .ctl button:disabled{opacity:.4;cursor:default}
+.stepper .ctl .pos{margin-left:auto;color:var(--muted)}
+.analogy{border-left:3px solid #b08a2e;padding:.1em 1em;color:var(--muted);margin:1.2em 0;background:#faf6e8}

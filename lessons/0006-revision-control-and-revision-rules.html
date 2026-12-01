@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 6: Revision control and revision rules</title>
+<link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/revrule.css"></head>
+<body><main>
+<div class="kicker">Teamcenter Associate · Week 1 · Revisions</div>
+<h1>Lesson 6: How revisions are made, and how a rule picks one</h1>
+<p class="lede">Goal: in about 15 minutes, (1) explain the Working → Release → Revise loop, the three release statuses and when you may Revise at all (the FFF test), and (2) predict, for the 4500 Model Car assembly, which revision each standard rule loads. Builds on <a href="0002-item-revision-dataset.html">lesson 2</a> (Item, Item Revision) and <a href="0004-opening-and-viewing-product-structures.html">lesson 4</a> (what a revision rule is). Exam link: <em>Open and view the product structures</em> and the release topics in the <a href="../cert_guide.pdf">exam guide</a>.</p>
+
+<div class="analogy"><b>Software analogy.</b> An Item is a repository. Item Revisions are commits that are never rewritten once released (like tags). A revision rule is the question "which commit do I check out for each submodule?": <code>latest</code>, <code>latest tagged release</code>, or <code>a pinned SHA</code> (precise).</div>
+
+<h2>1. Revision control: the life of one part</h2>
+<p>Revision control means: you do not edit released data, you make a <b>new revision</b>. Step through it for one part, <code>Axle</code>.</p>
+
+<div class="stepper" id="stepper">
+<svg viewBox="0 0 640 270" role="img" aria-label="Axle revision A is created as working, receives Released status, then Revise creates revision B without status; two rules then pick different revisions">
+ <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#5c6470"/></marker></defs>
+ <g font-family="system-ui,sans-serif" font-size="13" fill="#1d1f23">
+  <text x="20" y="28" font-weight="700" font-size="15">Item: Axle</text>
+  <g class="st" data-step="1"><rect id="ra" x="40" y="55" width="170" height="70" rx="8" fill="#fdf6df" stroke="#b08a2e" stroke-width="2"/><text x="125" y="85" text-anchor="middle" font-weight="700">Revision A</text><text x="125" y="107" text-anchor="middle" fill="#5c6470">no status = working</text></g>
+  <g class="st" data-step="2"><rect x="40" y="55" width="170" height="70" rx="8" fill="#eaf6ee" stroke="#1f7a3d" stroke-width="3"/><text x="125" y="85" text-anchor="middle" font-weight="700">Revision A</text><text x="125" y="107" text-anchor="middle" fill="#1f7a3d" font-weight="700">Released (frozen)</text></g>
+  <g class="st" data-step="3"><path d="M212 90 L298 90" stroke="#5c6470" stroke-width="2" fill="none" marker-end="url(#ar)"/><text x="255" y="80" text-anchor="middle" fill="#5c6470">Revise</text>
+   <rect x="300" y="55" width="170" height="70" rx="8" fill="#fdf6df" stroke="#b08a2e" stroke-width="2"/><text x="385" y="85" text-anchor="middle" font-weight="700">Revision B</text><text x="385" y="107" text-anchor="middle" fill="#5c6470">new, working, editable</text></g>
+  <g class="st" data-step="4"><rect x="40" y="170" width="190" height="56" rx="8" fill="#fff" stroke="#00757a" stroke-width="2"/><text x="135" y="193" text-anchor="middle" font-weight="700">Any Status; No Working</text><text x="135" y="212" text-anchor="middle" fill="#5c6470">loads Revision A</text>
+   <rect x="300" y="170" width="190" height="56" rx="8" fill="#fff" stroke="#00757a" stroke-width="2"/><text x="395" y="193" text-anchor="middle" font-weight="700">Latest Working</text><text x="395" y="212" text-anchor="middle" fill="#5c6470">loads Revision B</text>
+   <path d="M135 168 L125 128" stroke="#00757a" stroke-width="2" fill="none" marker-end="url(#ar)"/><path d="M395 168 L385 128" stroke="#00757a" stroke-width="2" fill="none" marker-end="url(#ar)"/></g>
+ </g>
+</svg>
+</div>
+<script type="application/json" id="stepper-data">
+[
+ {"cap":"<b>1. Working.</b> A new part starts as Item <code>Axle</code> with Revision <code>A</code>. It has no release status (<em>Not released</em>): working data that can be edited."},
+ {"cap":"<b>2. Release.</b> A release process gives Revision A its release status. Once <b>Approved</b>, A is production data and write-protected: the frozen record (the checkered flag in My Teamcenter). Workflows are a later lesson."},
+ {"cap":"<b>3. Revise.</b> To change the design you <b>Revise</b> A. That creates Revision <code>B</code> as a new working revision, so the loop returns to <em>Working</em>; A stays as it was. (Only allowed if the change keeps Form, Fit and Function: section 2.) Related objects are copied or referenced into B according to copy rules set per object type, so some sites show the same dataset on both revisions until it is changed."},
+ {"cap":"<b>4. Now rules matter.</b> The Item has two revisions in different states. <b>Any Status; No Working</b> loads A (released only). <b>Latest Working</b> loads B (the newest). Same Item, same moment, different answer, which is exactly lesson 4's idea."}
+]
+</script>
+<script src="../assets/stepper.js"></script>
+<p class="note">Sources and honesty. Working = no status: stated in Teamcenter training material (see <a href="https://www.plm.automation.siemens.com/fr_fr/Images/express_user_training_tcm68-141787.pdf">Siemens Teamcenter Express training</a>). Revise copies related objects per type-level copy / deep copy rules, and Save As differs from Revise: described in <a href="https://www.swooshtech.com/2021/02/25/how-to-create-revisions-in-teamcenter/">a practitioner blog</a> and community posts, <b>secondary sources</b>. Revision IDs can be auto-assigned only when naming rules exist for the type (same secondary sources). <b>Not verified:</b> check-out/check-in behaviour; I found no official page. Verify copy rules against your site's configuration.</p>
+
+<h2>2. Release status, and when you may Revise</h2>
+<p>The lifecycle is a closed loop: <b>Working → Release → Revise → back to Working</b>. Each Item Revision records the state of the Item at one point in the product's life.</p>
+<table>
+<tr><th>Release status</th><th>What the data is</th><th>Write protection</th></tr>
+<tr><td><b>Not released</b></td><td>Working data</td><td>Editable</td></tr>
+<tr><td><b>Approved</b></td><td>Production data</td><td>Write-protected</td></tr>
+<tr><td><b>Pending</b></td><td>In a release or change process</td><td><b>Not</b> write-protected</td></tr>
+</table>
+<p class="analogy"><b>Exam trap.</b> Pending sounds locked but is not: the data entered a release or change process, yet it can still be written. Only Approved locks it.</p>
+<p><b>Where you see it.</b> In Structure Manager, the <code>Item Rev Status</code> column shows the status of each BOM line (in your slide, 4500/A;1 Model Car is Approved while 3600, 3700 and 3500 show blank). In My Teamcenter, released items carry a checkered flag.</p>
+<p><b>The FFF test.</b> Create a new Item Revision only when the change does <b>not</b> affect <b>Form, Fit or Function</b>. If it changes any of the three, you make a <b>new Item</b>, not a new revision. Two ways to control what a structure shows: <b>revision rules</b> let Teamcenter pick revisions automatically, while <b>Precise</b> pins the structure to exact revisions.</p>
+<p class="note">Source: your course slides on release status, Item revision control and revision rule control (pasted by you; I have not yet matched them to a Siemens document, and the FFF rule especially should be confirmed against the official course text).</p>
+
+<h2>3. The four standard revision rules</h2>
+<table>
+<tr><th>Rule (course name)</th><th>What it loads for each component</th><th>Same idea in the Siemens KB</th></tr>
+<tr><td><b>Any Status; Working</b></td><td>Released revision first; if none, the current working revision.</td><td>Released or Working</td></tr>
+<tr><td><b>Latest Working</b></td><td>The newest revision, whatever its status.</td><td>Latest Working</td></tr>
+<tr><td><b>Any Status; No Working</b></td><td>Released revisions only. If a component has none, nothing loads.</td><td>Latest Released</td></tr>
+<tr><td><b>Precise Only</b></td><td>The exact revisions chosen when the structure was saved as precise.</td><td>Precise</td></tr>
+</table>
+<p><b>Fastest exam distinction:</b> with Rev A (Released) and Rev B (Working), <code>Any Status; Working</code> loads <b>A</b>, <code>Latest Working</code> loads <b>B</b>. Rules choose among three groups (current working, released, precise), and the order of those can be customised for the job.</p>
+<p class="note">Names and behaviour: your course slides. The right-hand column is <b>my mapping</b> to the Siemens <a href="https://support.sw.siemens.com/en-US/knowledge-base/KB000176467_EN_US">KB000176467</a> names (updated 2025) by matching behaviour; confirm the names on your live instance. KB source for Precise: "as saved" wording for Precise from the Siemens blog <a href="https://blogs.sw.siemens.com/designcenter/teamcenter-bvr-precision-how-to-deal-with-the-fork-in-the-road/">BVR precision</a>. The KB says it covers fundamentals only. Other rules exist (for example by creation date, "any status", date or unit effectivity) but I only found those in non-Siemens copies of help text, so they are <b>not taught yet</b>. Your site may also define its own rules.</p>
+
+<h2>4. Practice: predict what each rule loads</h2>
+<p>This is the 4500 Model Car from your slide: everything is Released at Rev A except 3500 Chassis ASM, which also has a working Rev B. I added a fifth line, 3800 Interior (made up, never released), so you can see a case where a rule loads nothing. Use <b>Show me</b> to see each rule's answer, then <b>Quiz me</b> and predict before checking.</p>
+<div id="rr"></div>
+<script type="application/json" id="rr-data">
+{
+ "components": [
+  {
+   "name": "4500 Model Car",
+   "saved": "A",
+   "revs": [
+    {
+     "id": "A",
+     "status": "Released"
+    }
+   ]
+  },
+  {
+   "name": "3600 Front ASM",
+   "saved": "A",
+   "revs": [
+    {
+     "id": "A",
+     "status": "Released"
+    }
+   ]
+  },
+  {
+   "name": "3700 Rear ASM",
+   "saved": "A",
+   "revs": [
+    {
+     "id": "A",
+     "status": "Released"
+    }
+   ]
+  },
+  {
+   "name": "3500 Chassis ASM",
+   "saved": "A",
+   "revs": [
+    {
+     "id": "A",
+     "status": "Released"
+    },
+    {
+     "id": "B",
+     "status": null
+    }
+   ]
+  },
+  {
+   "name": "3800 Interior",
+   "saved": "A",
+   "revs": [
+    {
+     "id": "A",
+     "status": null
+    }
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "key": "RW",
+   "name": "Any Status; Working",
+   "desc": "Released revision first; if there is none, the working revision.",
+   "why": "Chassis loads Rev A (released beats the newer working B). Interior has no release, so its working A loads."
+  },
+  {
+   "key": "LW",
+   "name": "Latest Working",
+   "desc": "The newest revision of each component, whatever its status.",
+   "why": "Chassis loads Rev B, the only difference from the rule above. Everything else has just Rev A."
+  },
+  {
+   "key": "LR",
+   "name": "Any Status; No Working",
+   "desc": "Released revisions only.",
+   "why": "Chassis loads A. Interior has no released revision, so nothing loads for it."
+  },
+  {
+   "key": "PR",
+   "name": "Precise Only",
+   "desc": "The exact revisions saved with the structure; here every line was saved at Rev A.",
+   "why": "Precise ignores newer revisions: Chassis stays at A even though B exists."
+  }
+ ]
+}
+</script>
+<script src="../assets/revrule.js"></script>
+
+<h2>5. Hands-on on your live instance</h2>
+<ul class="tasks">
+<li><label><input type="checkbox"> Find an Item with at least two revisions. Write down each revision's status (blank = working).</label></li>
+<li><label><input type="checkbox"> Open an assembly that contains it. Switch the revision rule between a Latest Working style rule and a Latest Released style rule. Does the child revision change?</label></li>
+<li><label><input type="checkbox"> Check that your site offers the four names above. In Structure Manager find the <code>Item Rev Status</code> column and, in My Teamcenter, a checkered-flag item. Tell me any mismatch.</label></li>
+</ul>
+<p>View only; do not revise or release real data while learning.</p>
+
+<h2>6. Retrieval check (answer from memory)</h2>
+<div id="quiz"></div>
+<script type="application/json" id="quiz-data">
+[
+ {
+  "q": "Revision A is Approved. You need to change the design. What do you do?",
+  "options": [
+   "Edit A in place now",
+   "Delete A and redo it",
+   "Revise A to make B",
+   "Rename A to be B"
+  ],
+  "answer": 2,
+  "why": "Approved data is write-protected. Revise creates a new working revision and leaves A as the record (if the FFF test allows it)."
+ },
+ {
+  "q": "A revision has no release status. What state is it in?",
+  "options": [
+   "Working data",
+   "Obsolete data",
+   "Frozen data",
+   "Hidden data"
+  ],
+  "answer": 0,
+  "why": "Not released means working data that can still be edited."
+ },
+ {
+  "q": "A is Released, B is Working. Which rule loads Revision B?",
+  "options": [
+   "Any Status; Working",
+   "Latest Working",
+   "Precise Only",
+   "Any Status; No Working"
+  ],
+  "answer": 1,
+  "why": "Latest Working always takes the newest revision regardless of status."
+ },
+ {
+  "q": "Component Y has only working Rev A. What does Any Status; No Working load for Y?",
+  "options": [
+   "Nothing is shown",
+   "Revision A shown",
+   "Its newest copy",
+   "A blank revision"
+  ],
+  "answer": 0,
+  "why": "This rule loads released revisions only; with none, nothing loads."
+ },
+ {
+  "q": "A structure line was saved precise at Rev A. Rev C is created later. Precise Only loads?",
+  "options": [
+   "Revision C shown",
+   "Revision B shown",
+   "Newest revision",
+   "Revision A shown"
+  ],
+  "answer": 3,
+  "why": "Precise keeps the exact saved revision and does not move when newer ones appear."
+ },
+ {
+  "q": "An item is Pending. Is its data write-protected?",
+  "options": [
+   "Yes, it is locked",
+   "No, not locked",
+   "Locked for guests",
+   "Locked after a day"
+  ],
+  "answer": 1,
+  "why": "Pending means in a release or change process and is not write-protected. Only Approved is."
+ },
+ {
+  "q": "A change alters the Fit of a released part. What is correct?",
+  "options": [
+   "Create a new Item",
+   "Revise the Item",
+   "Edit released data",
+   "Ignore the change"
+  ],
+  "answer": 0,
+  "why": "Revise is only for changes that keep Form, Fit and Function. A change to any of them needs a new Item."
+ },
+ {
+  "q": "Which rule prefers the released revision but falls back to working?",
+  "options": [
+   "Latest Working",
+   "Precise Only",
+   "Any Status; Working",
+   "Any Status; No Working"
+  ],
+  "answer": 2,
+  "why": "Any Status; Working loads released first, then the working revision if nothing is released."
+ }
+]
+</script>
+<script src="../assets/quiz.js"></script>
+
+<h2>Read next</h2>
+<p>Primary sources: your course slides, and Siemens <a href="https://support.sw.siemens.com/en-US/knowledge-base/KB000176467_EN_US">KB000176467, Understanding Teamcenter Revision Rules in Active Workspace</a>; for depth it points to the Teamcenter documentation for your version. Terms are in the <a href="../reference/teamcenter-glossary.html">terminology reference</a>. Next lesson (planned): the release workflow that puts a status on a revision, the fifth diagram topic.</p>
+
+<footer>Stuck? Ask your teacher (me): why Latest Released can show nothing, how Revise differs from Save As, or what your site's rule names mean. Tell me what you found in the hands-on steps.</footer>
+</main></body></html>

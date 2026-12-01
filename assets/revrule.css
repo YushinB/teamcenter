@@ -1,0 +1,25 @@
+/* Styles for revrule.js */
+#rr{margin:1.5em 0;border:1px solid var(--rule);border-radius:10px;background:#fff;padding:1em;font-family:system-ui,sans-serif}
+#rr button{font:inherit;cursor:pointer}
+.rr-bar{display:flex;gap:.4em;margin-bottom:.8em}
+.rr-bar button{padding:.35em .9em;border:1px solid var(--rule);border-radius:999px;background:#fff;font-weight:600;font-size:.85rem}
+.rr-bar button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.rr-rules{display:flex;flex-wrap:wrap;gap:.4em}
+.rr-rules button{padding:.4em .8em;border:1px solid var(--rule);border-radius:6px;background:#fbfaf7;font-size:.85rem}
+.rr-rules button.on{border-color:var(--accent);background:#e6f3f3;font-weight:700}
+.rr-desc{font:.95rem/1.5 Georgia,serif;color:var(--muted);margin:.7em 0}
+.rr-row{display:grid;grid-template-columns:9rem 1fr;gap:.6em;align-items:center;padding:.5em 0;border-top:1px solid var(--rule)}
+.rr-name{font-weight:700;font-size:.95rem}
+.rr-chips{display:flex;flex-wrap:wrap;gap:.4em}
+.chip{padding:.4em .7em;border:2px solid var(--rule);border-radius:6px;background:#fff;font-size:.82rem}
+.chip.rel{background:#eaf6ee}.chip.wrk{background:#fdf6df}.chip.none{background:#f1efe9;color:var(--muted)}
+.chip:disabled{cursor:default;opacity:.55}
+.chip.pick{opacity:1;border-color:var(--accent);box-shadow:0 0 0 2px #bfe0e1;font-weight:700}
+.chip.sel{border-color:var(--accent);font-weight:700}
+.chip.right{opacity:1;border-color:var(--ok);box-shadow:0 0 0 2px #bfe3c9;font-weight:700}
+.chip.wrong{opacity:1;border-color:var(--bad);background:#fbece8}
+.rr-foot{border-top:1px solid var(--rule);padding-top:.6em}
+.rr-foot .go{padding:.45em 1em;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:6px;font-weight:600}
+.rr-foot .go:disabled{opacity:.4;cursor:default}
+.rr-fb{font:.95rem/1.5 Georgia,serif;margin:.6em 0 .2em}
+.rr-score{font-weight:600;font-size:.85rem;color:var(--muted);margin:.2em 0}

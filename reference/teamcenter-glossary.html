@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teamcenter Terminology (EN / 日本語)</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>td.ja{font-family:"Yu Gothic","Meiryo",system-ui,sans-serif}.u{color:#a8321f;font:600 .8rem system-ui,sans-serif}.v{color:#1f7a3d;font:600 .8rem system-ui,sans-serif}</style></head>
+<body><main>
+<div class="kicker">Reference</div>
+<h1>Teamcenter terminology: English / 日本語</h1>
+<p class="lede">English is the main language of the lessons and the exam. The Japanese column is for customer work. <b>Every Japanese entry is <span class="u">unverified</span></b>: my web search found no Siemens Japanese glossary, so these are the common katakana forms and must be confirmed. Change a row to <span class="v">verified</span> only after you see the term in a Siemens Japanese document or a Japanese colleague or customer confirms it.</p>
+
+<h2>Terms taught so far</h2>
+<table>
+<tr><th>English</th><th>日本語</th><th>Meaning (English)</th><th>Status</th><th>Lesson</th></tr>
+<tr><td>Item</td><td class="ja">アイテム</td><td>A package holding all data and stages for one object (part, assembly, document).</td><td class="u">unverified</td><td><a href="../lessons/0002-item-revision-dataset.html">2</a></td></tr>
+<tr><td>Item Revision</td><td class="ja">アイテム・リビジョン</td><td>One development stage of an Item (A, B, C...).</td><td class="u">unverified</td><td>2</td></tr>
+<tr><td>Dataset</td><td class="ja">データセット</td><td>The actual data inside an Item Revision, e.g. a CAD part file.</td><td class="u">unverified</td><td>2</td></tr>
+<tr><td>Item ID</td><td class="ja">アイテムID</td><td>Unique, permanent identifier of an Item.</td><td class="u">unverified</td><td>2</td></tr>
+<tr><td>Item Name</td><td class="ja">アイテム名</td><td>Human-friendly label; not unique, changeable.</td><td class="u">unverified</td><td>2</td></tr>
+<tr><td>Named reference</td><td class="ja">ネームド・リファレンス</td><td>A file type attached to a dataset; the dataset manages the actual OS file.</td><td class="u">unverified</td><td><a href="../lessons/0003-core-concept-map.html">3</a></td></tr>
+<tr><td>BOM view / product structure</td><td class="ja">BOMビュー / 製品構造</td><td>Links from an assembly revision to the child Items that make it up.</td><td class="u">unverified</td><td>3</td></tr>
+<tr><td>Release status</td><td class="ja">リリース・ステータス</td><td>State (e.g. Released) given to an Item Revision by a workflow.</td><td class="u">unverified</td><td>3</td></tr>
+<tr><td>BOM line</td><td class="ja">BOMライン</td><td>One displayed row of a structure: a child revision plus its placement in the parent.</td><td class="u">unverified</td><td><a href="../lessons/0004-opening-and-viewing-product-structures.html">4</a></td></tr>
+<tr><td>Occurrence</td><td class="ja">オカレンス</td><td>The placement of a child in a parent's BOM view (quantity, designator, notes).</td><td class="u">unverified</td><td>4</td></tr>
+<tr><td>Revision rule</td><td class="ja">リビジョン・ルール</td><td>Filter that decides which revision of an Item appears in structures and searches.</td><td class="u">unverified</td><td>4</td></tr>
+<tr><td>Precise / Imprecise</td><td class="ja">プリサイス / インプリサイス</td><td>Precise: exact saved revisions. Imprecise: revisions chosen by the revision rule.</td><td class="u">unverified</td><td>4</td></tr>
+<tr><td>Session (global) vs structure-specific rule</td><td class="ja">セッション / 構造別ルール</td><td>Default rule for new structures vs a rule applied to one open structure.</td><td class="u">unverified</td><td>4</td></tr>
+<tr><td>Four-tier architecture</td><td class="ja">4階層アーキテクチャ</td><td>Client, web, enterprise and resource tiers.</td><td class="u">unverified</td><td><a href="../lessons/0005-four-tier-request-flow.html">5</a></td></tr>
+<tr><td>Server manager</td><td class="ja">サーバー・マネージャー</td><td>Enterprise-tier component that manages the pool of TcServer processes.</td><td class="u">unverified</td><td><a href="../lessons/0005-four-tier-request-flow.html">5</a></td></tr>
+<tr><td>TcServer</td><td class="ja">TcServer</td><td>A Teamcenter server process that runs business logic and talks to the database.</td><td class="u">unverified</td><td><a href="../lessons/0005-four-tier-request-flow.html">5</a></td></tr>
+<tr><td>Volume</td><td class="ja">ボリューム</td><td>File storage location in the resource tier holding dataset files.</td><td class="u">unverified</td><td><a href="../lessons/0005-four-tier-request-flow.html">5</a></td></tr>
+<tr><td>FSC (FMS server cache)</td><td class="ja">FSC</td><td>FMS process on the volume host that serves files.</td><td class="u">unverified</td><td><a href="../lessons/0005-four-tier-request-flow.html">5</a></td></tr>
+<tr><td>FCC (FMS client cache)</td><td class="ja">FCC</td><td>FMS process/cache on the client host that fetches files from the FSC.</td><td class="u">unverified</td><td><a href="../lessons/0005-four-tier-request-flow.html">5</a></td></tr>
+<tr><td>Revise</td><td class="ja">リバイス</td><td>Create a new working Item Revision from an existing one; the old revision is unchanged.</td><td class="u">unverified</td><td><a href="../lessons/0006-revision-control-and-revision-rules.html">6</a></td></tr>
+<tr><td>Working data</td><td class="ja">ワーキング・データ</td><td>A revision with no release status, still editable.</td><td class="u">unverified</td><td><a href="../lessons/0006-revision-control-and-revision-rules.html">6</a></td></tr>
+<tr><td>Any Status; Working</td><td class="ja">(to fill)</td><td>Revision rule: released revision first, else working.</td><td class="u">unverified</td><td><a href="../lessons/0006-revision-control-and-revision-rules.html">6</a></td></tr>
+<tr><td>Latest Working</td><td class="ja">(to fill)</td><td>Revision rule: newest revision regardless of status.</td><td class="u">unverified</td><td><a href="../lessons/0006-revision-control-and-revision-rules.html">6</a></td></tr>
+<tr><td>Any Status; No Working</td><td class="ja">(to fill)</td><td>Revision rule: released revisions only.</td><td class="u">unverified</td><td><a href="../lessons/0006-revision-control-and-revision-rules.html">6</a></td></tr>
+<tr><td>Precise Only</td><td class="ja">(to fill)</td><td>Revision rule: the exact revisions saved with a precise structure.</td><td class="u">unverified</td><td><a href="../lessons/0006-revision-control-and-revision-rules.html">6</a></td></tr>
+<tr><td>Not released / Approved / Pending</td><td class="ja">(to fill)</td><td>Release statuses: working; production and write-protected; in a release or change process and NOT write-protected.</td><td class="u">unverified</td><td><a href="../lessons/0006-revision-control-and-revision-rules.html">6</a></td></tr>
+<tr><td>FFF (Form, Fit, Function)</td><td class="ja">(to fill)</td><td>Revise only if a change affects none of the three; otherwise create a new Item.</td><td class="u">unverified</td><td><a href="../lessons/0006-revision-control-and-revision-rules.html">6</a></td></tr>
+</table>
+<p class="note">English meanings: <a href="https://www.iim.maschinenbau.tu-darmstadt.de/CAD-Tutorial/2_basics_in_teamcenter/7_creating_a_new_item/index.en.html">TU Darmstadt CAD tutorial</a>. Japanese forms: not sourced.</p>
+
+<h2>Terms planned (definitions to be sourced in the lesson that teaches them)</h2>
+<table>
+<tr><th>English</th><th>日本語 (to fill)</th><th>Planned for</th></tr>
+<tr><td>Workflow / Release status</td><td class="ja">ワークフロー / リリース・ステータス</td><td>Week 1</td></tr>
+<tr><td>Product structure / BOM</td><td class="ja">製品構造 / 部品表</td><td>Week 1</td></tr>
+<tr><td>Precise / Imprecise, Revision Rule</td><td class="ja">(to fill)</td><td>Week 1</td></tr>
+<tr><td>Access control (Rule Tree, Object ACL, ADA)</td><td class="ja">アクセス制御</td><td>Week 1</td></tr>
+<tr><td>Deployment Center, 4-tier</td><td class="ja">(to fill)</td><td>Week 2</td></tr>
+<tr><td>BMIDE, Business Object, LOV, Naming Rule</td><td class="ja">(to fill)</td><td>Week 3</td></tr>
+</table>
+
+<h2>How to verify a Japanese term</h2>
+<ul>
+<li>Your Teamcenter is almost entirely English, so the screen cannot confirm Japanese terms.</li>
+<li>Ask a Japanese colleague or the customer which words they use, and check Siemens Japanese pages (siemens.com/ja-jp).</li>
+<li>Then flip its status to verified and tell me, so I use it in later lessons.</li>
+</ul>
+</main></body></html>

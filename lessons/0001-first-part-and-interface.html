@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 1: Your first NX part</title>
+<link rel="stylesheet" href="../assets/style.css"></head>
+<body><main>
+<div class="kicker">Exam Section 1 · NX Basic Design</div>
+<h1>Lesson 1: Make your first part and find your way around</h1>
+<p class="lede">Goal: in about 20 minutes, create a part file, sketch a profile, extrude it, and know which part of the screen does what. Exam topics covered: <em>NX User Interface</em> and <em>Create a basic part</em> (<a href="../cert_guide.pdf">exam guide</a>, NX Design Associate section list).</p>
+
+<h2>1. The screen: four things to know</h2>
+<table>
+<tr><th>Term</th><th>What it is</th></tr>
+<tr><td>Title bar</td><td>Shows the application you are working in.</td></tr>
+<tr><td>Home tab</td><td>Holds the most commonly used commands.</td></tr>
+<tr><td>Application tab</td><td>Where you switch applications.</td></tr>
+<tr><td>Part Navigator</td><td>Lists every feature in the design; the place to edit an earlier feature. It lives in the resource bar on the left.</td></tr>
+</table>
+<p class="note">Source: Siemens, <a href="https://blogs.sw.siemens.com/designcenter/nx-how-to-series-modeling-a-part-for-the-first-time/">NX How-to series: modeling a part for the first time</a>. Your NX version may arrange things slightly differently; trust your screen and ask me if it differs.</p>
+
+<h2>2. The workflow: sketch, then extrude</h2>
+<ol>
+<li><b>File &rarr; New</b>, pick a modeling template, and set the units. Save early and often.</li>
+<li><b>Sketch</b> (Home tab, Construction group). Choose a sketch plane, then draw a simple closed profile. Keep it fully defined.</li>
+<li>The <b>Sketch Navigator</b> shows each curve's status: a black circle means fully defined; a white open circle means dimensions are still needed.</li>
+<li><b>Extrude</b> pushes the 2D sketch into a 3D prism, normally perpendicular to the sketch. You must give it a distance.</li>
+</ol>
+
+<h2>3. Do it in NX (hands-on)</h2>
+<ul class="tasks">
+<li><label><input type="checkbox"> Create a new part and save it with a clear name.</label></li>
+<li><label><input type="checkbox"> Sketch a rectangle on a datum plane and add dimensions until the Sketch Navigator shows every curve fully defined.</label></li>
+<li><label><input type="checkbox"> Finish the sketch and extrude it 20 mm.</label></li>
+<li><label><input type="checkbox"> Find the Sketch and Extrude entries in the Part Navigator. Double-click Extrude and change the distance to 35 mm.</label></li>
+</ul>
+<p>That last step is the core idea of NX: features live in a history, and you edit the history, not the shape.</p>
+
+<h2>4. Retrieval check (answer from memory)</h2>
+<div id="quiz"></div>
+<script type="application/json" id="quiz-data">
+[
+ {"q":"Which ribbon tab holds the most commonly used modeling commands?","options":["The Analysis tab","The Display tab","The Home tab","The Assemblies tab"],"answer":2,"why":"The Home tab is where everyday commands live."},
+ {"q":"Where do you go to edit an earlier feature of the model?","options":["The Part Navigator","The Sketch Navigator","The Application tab","The Title bar"],"answer":0,"why":"The Part Navigator lists every feature in the design."},
+ {"q":"In the Sketch Navigator, how is a fully defined curve shown?","options":["A white open circle","A red warning triangle","A green check mark","A solid black circle"],"answer":3,"why":"Black circle means fully defined; a white open circle means it still needs dimensions."},
+ {"q":"What must you supply to turn a sketch into a prism with Extrude?","options":["A mirror plane","An extrusion distance","A guide curve","A pattern count"],"answer":1,"why":"Extrude needs a distance, normally measured perpendicular to the sketch."}
+]
+</script>
+<script src="../assets/quiz.js"></script>
+
+<h2>Read next</h2>
+<p>Primary source: <a href="https://blogs.sw.siemens.com/designcenter/nx-how-to-series-modeling-a-part-for-the-first-time/">Siemens NX How-to: modeling a part for the first time</a>. It also covers holes, patterns and blends, which are the next lesson's topics. Terms are collected in the <a href="../reference/glossary.html">glossary</a>.</p>
+
+<footer>Stuck, or a button looks different on your screen? Ask your teacher (me) any follow-up question: what a term means, why a step works, or how to adapt it to your NX version. Tell me when you finish the hands-on steps and I'll pick lesson 2.</footer>
+</main></body></html>

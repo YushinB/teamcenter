@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 3: The Teamcenter core concept map</title>
+<link rel="stylesheet" href="../assets/style.css"></head>
+<body><main>
+<div class="kicker">Teamcenter Associate · Week 1 · Core concepts</div>
+<h1>Lesson 3: Picture the whole data model in five steps</h1>
+<p class="lede">Goal: in about 15 minutes, hold one mental picture of how Teamcenter stores a product: Item, Revision, Dataset, file, product structure, and release status. <a href="0002-item-revision-dataset.html">Lesson 2</a> gave you the first three words; here they join up. Exam link: <em>Work with data and relations</em>, <em>Get started with BOMs</em>, <em>Approve and release data</em> (<a href="../cert_guide.pdf">exam guide</a>).</p>
+
+<h2>1. Step through the picture</h2>
+<p>Click <b>Next</b>. Each step adds one idea; the new part is bright.</p>
+
+<div class="stepper" id="stepper">
+<svg viewBox="0 0 640 360" role="img" aria-label="Diagram of a Car item with revisions, a dataset and file, a bill of materials linking to Axle and Engine items, and a Released flag">
+ <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#5c6470"/></marker></defs>
+ <g font-family="system-ui,sans-serif" font-size="13" fill="#1d1f23">
+  <g class="st" data-step="1">
+   <rect x="10" y="10" width="330" height="340" rx="10" fill="#fff6d6" stroke="#b08a2e" stroke-width="2"/>
+   <text x="24" y="34" font-weight="700">ITEM 000580 "Car"</text>
+   <text x="24" y="52" fill="#5c6470">one package for the thing</text>
+  </g>
+  <g class="st" data-step="2">
+   <rect x="28" y="68" width="140" height="270" rx="8" fill="#e5f3df" stroke="#3f7f2e" stroke-width="2"/>
+   <text x="38" y="90" font-weight="700">REVISION /A</text>
+   <text x="38" y="108" fill="#5c6470">older stage</text>
+   <rect x="182" y="68" width="146" height="270" rx="8" fill="#e5f3df" stroke="#3f7f2e" stroke-width="2"/>
+   <text x="192" y="90" font-weight="700">REVISION /B</text>
+   <text x="192" y="108" fill="#5c6470">newer stage</text>
+  </g>
+  <g class="st" data-step="3">
+   <rect x="194" y="122" width="122" height="52" rx="6" fill="#ffe0c2" stroke="#c0661a" stroke-width="2"/>
+   <text x="202" y="142" font-weight="700">DATASET</text>
+   <text x="202" y="160" fill="#5c6470">Car model (CAD)</text>
+   <line x1="255" y1="174" x2="255" y2="196" stroke="#5c6470" marker-end="url(#ar)"/>
+   <rect x="204" y="198" width="102" height="30" rx="4" fill="#fff" stroke="#5c6470" stroke-dasharray="4 3"/>
+   <text x="213" y="217">file on disk</text>
+   <text x="192" y="244" font-size="11" fill="#5c6470">file = "named reference"</text>
+  </g>
+  <g class="st" data-step="4">
+   <rect x="190" y="262" width="130" height="30" rx="6" fill="#dcebf7" stroke="#2a6fa8" stroke-width="2"/>
+   <text x="198" y="282" font-weight="700">BOM view</text>
+   <line x1="320" y1="277" x2="420" y2="214" stroke="#5c6470" marker-end="url(#ar)"/>
+   <line x1="320" y1="277" x2="420" y2="298" stroke="#5c6470" marker-end="url(#ar)"/>
+   <rect x="422" y="190" width="200" height="48" rx="8" fill="#fff6d6" stroke="#b08a2e" stroke-width="2"/>
+   <text x="434" y="212" font-weight="700">ITEM "Axle"</text><text x="434" y="228" fill="#5c6470">child component</text>
+   <rect x="422" y="274" width="200" height="48" rx="8" fill="#fff6d6" stroke="#b08a2e" stroke-width="2"/>
+   <text x="434" y="296" font-weight="700">ITEM "Engine"</text><text x="434" y="312" fill="#5c6470">child component</text>
+  </g>
+  <g class="st" data-step="5">
+   <rect x="350" y="70" width="270" height="86" rx="10" fill="#e7f6ea" stroke="#1f7a3d" stroke-width="2"/>
+   <text x="362" y="94" font-weight="700">RELEASE STATUS: Released</text>
+   <text x="362" y="114" fill="#5c6470">given to revision /B by a workflow</text>
+   <text x="362" y="132" fill="#5c6470">(a flag next to ID, revision, name)</text>
+   <line x1="350" y1="112" x2="330" y2="100" stroke="#1f7a3d" stroke-width="2" marker-end="url(#ar)"/>
+  </g>
+ </g>
+</svg>
+</div>
+<script type="application/json" id="stepper-data">
+[
+ {"cap":"<b>1. Item.</b> One package for one thing (here a car). Its ID, <code>000580</code>, is unique. Everything below lives inside it."},
+ {"cap":"<b>2. Item Revisions.</b> The package holds stages of the design: <code>/A</code>, then <code>/B</code>. You revise; you don't overwrite."},
+ {"cap":"<b>3. Dataset and file.</b> A revision carries Datasets. A dataset manages the real operating-system file(s); each file type attached is a <i>named reference</i>."},
+ {"cap":"<b>4. Product structure.</b> An assembly is not a big file. Its revision has a BOM view that <i>links</i> to the Items that make it up (Axle, Engine). Parts exist once and are reused."},
+ {"cap":"<b>5. Release status.</b> A workflow stamps revision <code>/B</code> as Released. Status belongs to the <i>revision</i>, not the Item, so <code>/A</code> keeps its own state."}
+]
+</script>
+<script src="../assets/stepper.js"></script>
+
+<p class="note">Sources: item/revision/dataset hierarchy and ID rules: <a href="https://www.iim.maschinenbau.tu-darmstadt.de/CAD-Tutorial/2_basics_in_teamcenter/7_creating_a_new_item/index.en.html">TU Darmstadt</a>. Structure as "assembly Items containing links to component Items": Siemens <a href="https://support.industrysoftware.automation.siemens.com/docs/teamcenter/9.1/help/en_US/custom/ITKFunction/group___p_s.html">ITK product structure docs</a> (Teamcenter 9.1, old but the model is the same). Datasets managing files as named references: <a href="https://www.plm.automation.siemens.com/fr_fr/Images/express_user_training_tcm68-141787.pdf">Siemens Teamcenter Express training</a>. Released flag: <a href="https://blogs.sw.siemens.com/designcenter/nx-tips-and-tricks-data-release/">Siemens NX data release blog</a>. "Status belongs to the revision" is my reading of these sources; confirm it on your system. Screens and status names vary by version and site.</p>
+
+<h2>2. A software analogy (useful, not exact)</h2>
+<p class="analogy">Item &asymp; a repository. Item Revision &asymp; a tagged version. Dataset &asymp; a build-artifact record, and a named reference &asymp; the actual blob. BOM &asymp; a dependency graph (each part is a package that many assemblies depend on). Release status &asymp; a "released" tag that an approval sets. This is my analogy, not Siemens' wording. In the exam use Siemens' terms.</p>
+
+<h2>3. Do it in your live system</h2>
+<ul class="tasks">
+<li><label><input type="checkbox"> Open an assembly. Find its structure and note two child parts. Are they separate Items?</label></li>
+<li><label><input type="checkbox"> Open one child part. Look for a "where used" style view: which assemblies reuse it?</label></li>
+<li><label><input type="checkbox"> Find a revision with a release status and one without. How does your screen show the difference?</label></li>
+</ul>
+<p>Tell me what you see; I'll adapt the next lesson to your site's setup.</p>
+
+<h2>4. Retrieval check (answer from memory)</h2>
+<div id="quiz"></div>
+<script type="application/json" id="quiz-data">
+[
+ {"q":"How is an assembly's structure stored?","options":["Links to child Items","One merged CAD file","A copy of each part","A list of file names"],"answer":0,"why":"Product structure is assembly Items linking to the component Items that make them up."},
+ {"q":"What does a named reference represent?","options":["A revision letter","A workflow task","A file in a dataset","An Item display name"],"answer":2,"why":"A dataset manages OS files; each file type attached is a named reference."},
+ {"q":"Release status attaches to which level?","options":["The whole Item","The Item Revision","The file on disk","The Item Name"],"answer":1,"why":"Workflows give status to revisions, so /A and /B can differ."},
+ {"q":"Why is a part Item reused in many assemblies?","options":["It shrinks every file","It speeds up search","It stays unique","It avoids revisions"],"answer":2,"why":"Parts exist once in the database; assemblies link to them, so there is one source of truth."}
+]
+</script>
+<script src="../assets/quiz.js"></script>
+
+<h2>Read next</h2>
+<p>Primary source: the Siemens <a href="../Siemens-DISW-Xcelerator-Academy-Teamcenter-A-P.pdf">Teamcenter Associate course list</a>; in the Academy take "Manage your product structure" and "Manage your release process". Terms are in the <a href="../reference/teamcenter-glossary.html">terminology reference</a>. Next lesson (planned): <em>precise vs imprecise</em> structures and Revision Rules, your first diagram topic.</p>
+
+<footer>Anything unclear in the picture? Ask your teacher (me): why status is per revision, how a BOM differs from an assembly file, or what your site shows differently. Tell me what you found in the hands-on steps.</footer>
+</main></body></html>

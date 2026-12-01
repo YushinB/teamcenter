@@ -1,0 +1,7 @@
+# Revision control (Revise) and revision rules, with a predict-then-check widget
+
+On 2026-12-01 the user asked for "revision control and Revision Rules". Lesson 6 teaches: working = no status, release freezes a revision, Revise makes a new working revision, and the four KB rules (Latest Working, Latest Released, Released or Working, Precise) via an interactive predict-and-check widget (assets/revrule.js). It extends lesson 4 rather than repeating it.
+
+**Implications:** Primary source is the Siemens KB (read in a browser; plain fetch returns an empty page). Revise/copy-rule claims rest on secondary sources; check-out/check-in and the extra rule entries (by creation date, any status, effectivity, override) are unverified and untaught. Open: the user's site rule names and Revise copy behaviour (hands-on tasks). Next: release workflow (diagram topic 5), then access control.
+
+**Update (same day):** the user pasted Vietnamese course-slide notes (lifecycle loop, FFF rule, three release statuses with the Pending trap, the four standard rule names, the 4500 Model Car comparison). Lesson 6 now uses the course rule names (Any Status; Working, Latest Working, Any Status; No Working, Precise Only) and maps them to the KB names by behaviour (my inference, unverified on the live instance). FFF and the status table come only from the slides; confirm against Siemens course text. 3800 Interior in the widget is invented.

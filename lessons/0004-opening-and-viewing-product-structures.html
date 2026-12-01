@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 4: Opening and viewing product structures</title>
+<link rel="stylesheet" href="../assets/style.css"></head>
+<body><main>
+<div class="kicker">Teamcenter Associate · Week 1 · Product structure</div>
+<h1>Lesson 4: Open a structure and know which revisions you are looking at</h1>
+<p class="lede">Goal: in about 15 minutes, open an assembly in Active Workspace, read its BOM lines, and explain why two people can open the <em>same</em> assembly and see different part revisions. Builds on <a href="0003-core-concept-map.html">lesson 3</a> (BOM view, child Items). Exam link: <em>Open and view the product structures</em>, <em>Analyze the product structures</em> (<a href="../cert_guide.pdf">exam guide</a>).</p>
+
+<h2>1. Three words first</h2>
+<table>
+<tr><th>Term</th><th>Meaning here</th></tr>
+<tr><td><b>BOM line</b></td><td>One row of the displayed structure: a child revision plus its placement in the parent (see <a href="../reference/teamcenter-glossary.html">terminology</a>).</td></tr>
+<tr><td><b>Revision rule</b></td><td>A filter that decides which revision of each Item appears in structures and searches.</td></tr>
+<tr><td><b>Precise / imprecise</b></td><td>Precise shows exact, specific revisions (used for released, frozen configurations). Imprecise lets the revision rule pick, and updates as revisions change.</td></tr>
+</table>
+<p class="note">Source: Siemens Knowledge Base, <a href="https://support.sw.siemens.com/en-US/okba/KB000176467_EN_US/Understanding-Teamcenter-Revision-Rules-in-Active-Workspace-Global-versus-Structure-specific/index.html">Understanding Teamcenter Revision Rules in Active Workspace</a> (2025). Its own caveat: it covers only the fundamentals; see the Teamcenter documentation for depth.</p>
+
+<h2>2. Step through one assembly, three views</h2>
+<p>The Car revision <code>/B</code> contains Axle and Engine. Axle has two revisions. Watch what each rule shows.</p>
+
+<div class="stepper" id="stepper">
+<svg viewBox="0 0 640 340" role="img" aria-label="An assembly Car/B whose Axle component has revision A released and revision B working, and what Latest Working, Latest Released and Precise each display">
+ <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#5c6470"/></marker></defs>
+ <g font-family="system-ui,sans-serif" font-size="13" fill="#1d1f23">
+  <g class="st" data-step="1">
+   <rect x="10" y="10" width="300" height="130" rx="8" fill="#fff" stroke="#2a6fa8" stroke-width="2"/>
+   <rect x="10" y="10" width="300" height="28" rx="8" fill="#dcebf7"/>
+   <text x="22" y="29" font-weight="700">Content tab: Car /B</text>
+   <text x="22" y="62">BOM line 1: Axle  &#8594; which revision?</text>
+   <text x="22" y="86">BOM line 2: Engine &#8594; which revision?</text>
+   <text x="22" y="118" fill="#5c6470" font-size="11">rows are built when you open the structure</text>
+  </g>
+  <g class="st" data-step="2">
+   <rect x="340" y="10" width="290" height="130" rx="8" fill="#fff6d6" stroke="#b08a2e" stroke-width="2"/>
+   <text x="352" y="30" font-weight="700">ITEM Axle (in the database)</text>
+   <rect x="352" y="42" width="124" height="86" rx="6" fill="#e7f6ea" stroke="#1f7a3d" stroke-width="2"/>
+   <text x="362" y="64" font-weight="700">/A</text><text x="362" y="84">Released</text><text x="362" y="102" fill="#5c6470">older</text>
+   <rect x="490" y="42" width="128" height="86" rx="6" fill="#fff" stroke="#c0661a" stroke-width="2" stroke-dasharray="5 3"/>
+   <text x="500" y="64" font-weight="700">/B</text><text x="500" y="84">Working</text><text x="500" y="102" fill="#5c6470">newer, not released</text>
+   <line x1="310" y1="62" x2="338" y2="62" stroke="#5c6470" marker-end="url(#ar)"/>
+  </g>
+  <g class="st" data-step="3">
+   <rect x="10" y="164" width="620" height="48" rx="8" fill="#fff" stroke="#c0661a" stroke-width="2"/>
+   <text x="22" y="186" font-weight="700">Rule: Latest Working</text>
+   <text x="22" y="204">&#8594; Axle <tspan font-weight="700">/B</tspan> (newest revision, regardless of status)</text>
+  </g>
+  <g class="st" data-step="4">
+   <rect x="10" y="222" width="620" height="48" rx="8" fill="#fff" stroke="#1f7a3d" stroke-width="2"/>
+   <text x="22" y="244" font-weight="700">Rule: Latest Released</text>
+   <text x="22" y="262">&#8594; Axle <tspan font-weight="700">/A</tspan> (only released revisions are shown)</text>
+  </g>
+  <g class="st" data-step="5">
+   <rect x="10" y="280" width="620" height="48" rx="8" fill="#fff" stroke="#2a6fa8" stroke-width="2"/>
+   <text x="22" y="302" font-weight="700">Precise ("as saved")</text>
+   <text x="22" y="320">&#8594; exactly the revisions recorded in the structure, e.g. Axle /A</text>
+  </g>
+ </g>
+</svg>
+</div>
+<script type="application/json" id="stepper-data">
+[
+ {"cap":"<b>1. Open the structure.</b> You open Car /B. Active Workspace builds one BOM line per child (Axle, Engine). But each child Item may have many revisions: which one goes in the row?"},
+ {"cap":"<b>2. The choice exists.</b> Axle has <code>/A</code> (Released) and <code>/B</code> (still Working). Both are valid answers; something has to choose."},
+ {"cap":"<b>3. Latest Working.</b> Shows the newest revision regardless of status. Typical while designing: you see the work in progress."},
+ {"cap":"<b>4. Latest Released.</b> Shows only released revisions. Same assembly, different row: Axle <code>/A</code>. Typical when you need approved data."},
+ {"cap":"<b>5. Precise.</b> The structure itself records exact revisions (\"as saved\"), so it does not drift as new revisions appear. Typical for released or frozen configurations and for manufacturing."}
+]
+</script>
+<script src="../assets/stepper.js"></script>
+
+<p class="note">The three rule behaviours are from the Siemens KB above (Latest Working: newest regardless of status; Latest Released: only released; Precise: exact revisions, "as saved" per <a href="https://blogs.sw.siemens.com/designcenter/teamcenter-bvr-precision-how-to-deal-with-the-fork-in-the-road/">Siemens Designcenter blog</a>). Sites can define extra or modified rules, so the names and details on your system may differ. The diagram's example (Axle /A, /B) is invented for teaching.</p>
+
+<h2>3. Where the rule lives in Active Workspace</h2>
+<ul>
+<li><b>Session (global) revision rule:</b> your default. It applies to all <em>new</em> structures and searches, and does not change structures already open.</li>
+<li><b>Structure-specific revision rule:</b> at the top of the Content tab in recent versions. It applies only to the structure you are viewing and overrides the session rule for it.</li>
+<li>Siemens' tip: keep the session rule as your standard, use the structure rule for a temporary view, and always check which rule is active on critical work.</li>
+</ul>
+<p>Source: same Siemens KB. Older versions place the control differently.</p>
+
+<h2>4. Do it in your live system</h2>
+<ul class="tasks">
+<li><label><input type="checkbox"> Open an assembly and go to its Content tab. Count the BOM lines at the first level.</label></li>
+<li><label><input type="checkbox"> Find which revision rule is active for this structure (top of the Content tab). Write it down.</label></li>
+<li><label><input type="checkbox"> Switch the structure-specific rule between a "latest working" style rule and a "released" style rule. Does any child revision change? Which one?</label></li>
+<li><label><input type="checkbox"> Note whether your site names its rules like the Siemens list (Latest Working, Latest Released, Precise). Tell me the exact names you see.</label></li>
+</ul>
+<p>Do this on test data or data you only view; don't edit anything.</p>
+
+<h2>5. Retrieval check (answer from memory)</h2>
+<div id="quiz"></div>
+<script type="application/json" id="quiz-data">
+[
+ {"q":"What does a revision rule decide?","options":["Which child revision shows","Who may edit the part","How a file is stored","When a workflow starts"],"answer":0,"why":"Revision rules are filters that determine which revision of an item appears in structures and searches."},
+ {"q":"Which rule shows only released revisions?","options":["Latest Working rule","Precise rule only","Session rule only","Latest Released rule"],"answer":3,"why":"Latest Released shows only released revisions; Latest Working shows the newest regardless of status."},
+ {"q":"Which structure type keeps exact saved revisions?","options":["Imprecise structure","Precise structure","Search-level structure","Session-level structure"],"answer":1,"why":"Precise means exact, specific revisions ('as saved'), used for released or frozen configurations."},
+ {"q":"You change the session rule while a structure is open. What happens to it?","options":["It reloads immediately","It is deleted now","It stays unchanged","It becomes precise"],"answer":2,"why":"Session-rule changes apply to new structures; already open structures are not affected."}
+]
+</script>
+<script src="../assets/quiz.js"></script>
+
+<h2>Read next</h2>
+<p>Primary source: the Siemens KB article <a href="https://support.sw.siemens.com/en-US/okba/KB000176467_EN_US/Understanding-Teamcenter-Revision-Rules-in-Active-Workspace-Global-versus-Structure-specific/index.html">Understanding Teamcenter Revision Rules in Active Workspace</a>; then the Academy path "Manage your product structure" in the <a href="../Siemens-DISW-Xcelerator-Academy-Teamcenter-A-P.pdf">course list</a>. Terms are in the <a href="../reference/teamcenter-glossary.html">terminology reference</a>. Next lesson (planned): release workflow, the fifth diagram topic.</p>
+
+<footer>Stuck? Ask your teacher (me): why two users see different revisions, when to use precise, or what your site's rule names mean. Tell me what you found in the hands-on steps, especially your site's rule names.</footer>
+</main></body></html>
