@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 8: The revision rule, visualized</title>
+<link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/revrule.css"><link rel="stylesheet" href="../assets/ruleorder.css"></head>
+<body><main>
+<div class="kicker">Teamcenter Associate &middot; Week 1 &middot; Revision rules, part 3 (visual)</div>
+<h1>Lesson 8: The revision rule, visualized</h1>
+<p class="lede">Goal: in about 8 minutes, <i>see</i> how a revision rule picks one revision, and redraw the picture from memory. This is the first of your five planned visuals (precise vs imprecise + revision rules). It compresses <a href="0006-revision-control-and-revision-rules.html">lesson 6</a> and <a href="0007-revision-rule-entries-first-match-wins.html">lesson 7</a>; terms are in the <a href="../reference/teamcenter-glossary.html">terminology reference</a>.</p>
+
+<div class="analogy"><b>Software analogy.</b> Dependency resolution: the BOM line says "I need Bracket", and the revision rule is the resolver policy that picks one version, e.g. "prefer my local dev build, else latest release" versus "latest release, else dev build".</div>
+
+<h2>1. Step through the decision</h2>
+<p>Press <b>Next</b>. Dim items are earlier steps; the bright one is the current step. Red crosses mark entries that did not match or were never reached.</p>
+<div class="stepper" id="stepper"><svg viewBox="0 0 660 315" role="img" aria-label="Step-through: two revision rules with swapped entry order load different revisions of Bracket" font-family="system-ui,sans-serif"><g class="st" data-step="1"><text x="10" y="30" font-size="13" fill="#1d1f23" text-anchor="start" font-weight="600">Item Bracket (imprecise line):</text></g><g class="st" data-step="1"><rect x="190" y="54" width="120" height="40" rx="6" fill="#fdf6df" stroke="#c9a227" stroke-width="2"/><text x="250.0" y="71.0" text-anchor="middle" font-size="13" font-weight="700">Rev A</text><text x="250.0" y="88.0" text-anchor="middle" font-size="11" fill="#5c6470">working, older</text></g><g class="st" data-step="1"><rect x="320" y="54" width="120" height="40" rx="6" fill="#eaf6ee" stroke="#1f7a3d" stroke-width="2"/><text x="380.0" y="71.0" text-anchor="middle" font-size="13" font-weight="700">Rev B</text><text x="380.0" y="88.0" text-anchor="middle" font-size="11" fill="#5c6470">released, newer</text></g><g class="st" data-step="2"><text x="10" y="143" font-size="13" fill="#1d1f23" text-anchor="start" font-weight="600">Any Status; Working</text></g><g class="st" data-step="2"><text x="10" y="159" font-size="10" fill="#5c6470" text-anchor="start" font-weight="600">entries, top to bottom</text></g><g class="st" data-step="2"><rect x="170" y="125" width="110" height="44" rx="6" fill="#fff" stroke="#9aa0a8" stroke-width="2"/><text x="225.0" y="152.0" text-anchor="middle" font-size="13" font-weight="700">1. Precise</text></g><g class="st" data-step="2"><line x1="280" y1="147" x2="294" y2="147" stroke="#5c6470" stroke-width="2"/><polygon points="300,147 292,143 292,151" fill="#5c6470"/></g><g class="st" data-step="2"><rect x="300" y="125" width="110" height="44" rx="6" fill="#fff" stroke="#9aa0a8" stroke-width="2"/><text x="355.0" y="152.0" text-anchor="middle" font-size="13" font-weight="700">2. Status: Any</text></g><g class="st" data-step="2"><line x1="410" y1="147" x2="424" y2="147" stroke="#5c6470" stroke-width="2"/><polygon points="430,147 422,143 422,151" fill="#5c6470"/></g><g class="st" data-step="2"><rect x="430" y="125" width="110" height="44" rx="6" fill="#fff" stroke="#9aa0a8" stroke-width="2"/><text x="485.0" y="152.0" text-anchor="middle" font-size="13" font-weight="700">3. Working</text></g><g class="st" data-step="3"><text x="225" y="190" font-size="11" fill="#a8321f" text-anchor="middle" font-weight="600">no match: line is imprecise</text></g><g class="st" data-step="3"><line x1="170" y1="125" x2="280" y2="169" stroke="#a8321f" stroke-width="2"/><line x1="170" y1="169" x2="280" y2="125" stroke="#a8321f" stroke-width="2"/></g><g class="st" data-step="4"><rect x="300" y="125" width="110" height="44" rx="6" fill="#e6f3f3" stroke="#00757a" stroke-width="2"/><text x="355.0" y="152.0" text-anchor="middle" font-size="13" font-weight="700">2. Status: Any</text></g><g class="st" data-step="4"><line x1="410" y1="147" x2="554" y2="147" stroke="#5c6470" stroke-width="2"/><polygon points="560,147 552,143 552,151" fill="#5c6470"/></g><g class="st" data-step="4"><rect x="560" y="125" width="90" height="44" rx="6" fill="#e6f3f3" stroke="#00757a" stroke-width="2"/><text x="605.0" y="152.0" text-anchor="middle" font-size="13" font-weight="700">loads Rev B</text></g><g class="st" data-step="4"><line x1="430" y1="125" x2="540" y2="169" stroke="#a8321f" stroke-width="2"/><line x1="430" y1="169" x2="540" y2="125" stroke="#a8321f" stroke-width="2"/></g><g class="st" data-step="4"><text x="485" y="117" font-size="10" fill="#a8321f" text-anchor="middle" font-weight="600">never reached</text></g><g class="st" data-step="5"><text x="10" y="233" font-size="13" fill="#1d1f23" text-anchor="start" font-weight="600">Working; Any Status</text></g><g class="st" data-step="5"><text x="10" y="249" font-size="10" fill="#5c6470" text-anchor="start" font-weight="600">entries, top to bottom</text></g><g class="st" data-step="5"><rect x="170" y="215" width="110" height="44" rx="6" fill="#fff" stroke="#9aa0a8" stroke-width="2"/><text x="225.0" y="242.0" text-anchor="middle" font-size="13" font-weight="700">1. Precise</text></g><g class="st" data-step="5"><line x1="280" y1="237" x2="294" y2="237" stroke="#5c6470" stroke-width="2"/><polygon points="300,237 292,233 292,241" fill="#5c6470"/></g><g class="st" data-step="5"><rect x="300" y="215" width="110" height="44" rx="6" fill="#fff" stroke="#9aa0a8" stroke-width="2"/><text x="355.0" y="242.0" text-anchor="middle" font-size="13" font-weight="700">2. Working</text></g><g class="st" data-step="5"><line x1="410" y1="237" x2="424" y2="237" stroke="#5c6470" stroke-width="2"/><polygon points="430,237 422,233 422,241" fill="#5c6470"/></g><g class="st" data-step="5"><rect x="430" y="215" width="110" height="44" rx="6" fill="#fff" stroke="#9aa0a8" stroke-width="2"/><text x="485.0" y="242.0" text-anchor="middle" font-size="13" font-weight="700">3. Status: Any</text></g><g class="st" data-step="6"><text x="225" y="280" font-size="11" fill="#a8321f" text-anchor="middle" font-weight="600">no match: line is imprecise</text></g><g class="st" data-step="6"><line x1="170" y1="215" x2="280" y2="259" stroke="#a8321f" stroke-width="2"/><line x1="170" y1="259" x2="280" y2="215" stroke="#a8321f" stroke-width="2"/></g><g class="st" data-step="7"><rect x="300" y="215" width="110" height="44" rx="6" fill="#e6f3f3" stroke="#00757a" stroke-width="2"/><text x="355.0" y="242.0" text-anchor="middle" font-size="13" font-weight="700">2. Working</text></g><g class="st" data-step="7"><line x1="410" y1="237" x2="554" y2="237" stroke="#5c6470" stroke-width="2"/><polygon points="560,237 552,233 552,241" fill="#5c6470"/></g><g class="st" data-step="7"><rect x="560" y="215" width="90" height="44" rx="6" fill="#e6f3f3" stroke="#00757a" stroke-width="2"/><text x="605.0" y="242.0" text-anchor="middle" font-size="13" font-weight="700">loads Rev A</text></g><g class="st" data-step="7"><line x1="430" y1="215" x2="540" y2="259" stroke="#a8321f" stroke-width="2"/><line x1="430" y1="259" x2="540" y2="215" stroke="#a8321f" stroke-width="2"/></g><g class="st" data-step="7"><text x="485" y="207" font-size="10" fill="#a8321f" text-anchor="middle" font-weight="600">never reached</text></g><g class="st" data-step="8"><text x="330" y="305" font-size="13" fill="#00757a" text-anchor="middle" font-weight="600">Same revisions, same entries, different order: different revision.</text></g></svg></div>
+<script type="application/json" id="stepper-data">[{"cap": "<b>Setup.</b> Item <i>Bracket</i> has Rev A (still working, created first) and Rev B (released, created later). The BOM line is <b>imprecise</b>, so no revision is pinned."}, {"cap": "<b>Rule 1, <code>Any Status; Working</code>.</b> The name is the entry order: Precise, then Status: Any, then Working. Teamcenter walks them top to bottom."}, {"cap": "<b>Entry 1, Precise.</b> It only matches a precise line. This line is imprecise, so it finds nothing and the walk continues."}, {"cap": "<b>Entry 2, Status: Any.</b> Rev B carries a release status, so this entry matches. <b>Rev B loads.</b> Entry 3 (Working) is never looked at, even though Rev A is working."}, {"cap": "<b>Rule 2, <code>Working; Any Status</code>.</b> Same ingredients, swapped: Precise, then Working, then Status: Any."}, {"cap": "<b>Entry 1, Precise.</b> Imprecise line again, no match, continue."}, {"cap": "<b>Entry 2, Working.</b> Rev A has no release status, so this matches. <b>Rev A loads</b>, the older revision, because Status is never reached."}, {"cap": "<b>Takeaway.</b> A revision rule is a decision list, not a preference. Predict by finding the <b>first entry that matches</b>."}]</script>
+<script src="../assets/stepper.js"></script>
+
+<h2>2. The NotebookLM infographic</h2>
+<p>This was generated by NotebookLM from a short study note I added to your notebook (see section 5 for what that means). Click to open full size.</p>
+<p><a href="../assets/img/revision-rule-infographic.png"><img src="../assets/img/revision-rule-infographic.png" alt="NotebookLM infographic: How Teamcenter Revision Rules Pick an Item Revision, with the Bracket example for Any Status; Working versus Working; Any Status" style="width:100%;height:auto;border:1px solid var(--rule);border-radius:8px" loading="lazy"></a></p>
+<p class="note"><b>Two corrections to the picture.</b> (1) In the left "Any Status; Working" card, both Rev A and Rev B show check marks; only <b>Rev B</b> is the result. (2) The "Precise Line Priority" card says precise entries evaluate first <i>regardless</i>. That is only true when Precise is listed first, as in the standard rules. Put Working above Precise and the precise pin is ignored (lesson 7). Order beats intent.</p>
+
+<h2>3. The one-line model</h2>
+<table>
+<tr><th>Entry</th><th>Matches when</th></tr>
+<tr><td><b>Precise</b></td><td>the BOM line is pinned to a specific revision (then that revision loads)</td></tr>
+<tr><td><b>Working</b></td><td>a revision has no release status; newest by creation date wins</td></tr>
+<tr><td><b>Status (Any)</b></td><td>a revision carries a release status; latest by release date wins</td></tr>
+<tr><td><b>Override / Date / Unit number</b></td><td>effectivity-style entries; see <a href="0010-revision-effectivity-ranges.html">lesson 10</a></td></tr>
+</table>
+<p><b>Redraw test:</b> on paper, write a rule's entries left to right, strike each entry that does not match, stop at the first that does. Do it for both rules above from memory.</p>
+
+<h2>4. Try it yourself</h2>
+<p>Same widget as lesson 7. Start with Bracket, then reorder entries and use the Gear scenario (precise pin on Rev A) to see order beat intent.</p>
+<div id="ro"></div>
+<script type="application/json" id="ro-data">{
+ "scenarios": [
+  {
+   "name": "Bracket",
+   "precise": false,
+   "saved": "A",
+   "revs": [
+    {
+     "id": "A",
+     "status": null
+    },
+    {
+     "id": "B",
+     "status": "Released"
+    }
+   ]
+  },
+  {
+   "name": "Axle",
+   "precise": false,
+   "saved": "A",
+   "revs": [
+    {
+     "id": "A",
+     "status": "Released"
+    },
+    {
+     "id": "B",
+     "status": null
+    }
+   ]
+  },
+  {
+   "name": "Gear (precise on A)",
+   "precise": true,
+   "saved": "A",
+   "revs": [
+    {
+     "id": "A",
+     "status": "Released"
+    },
+    {
+     "id": "B",
+     "status": "Released"
+    },
+    {
+     "id": "C",
+     "status": null
+    }
+   ]
+  }
+ ],
+ "presets": [
+  {
+   "name": "Any Status; Working",
+   "entries": [
+    "precise",
+    "status",
+    "working"
+   ]
+  },
+  {
+   "name": "Working; Any Status",
+   "entries": [
+    "precise",
+    "working",
+    "status"
+   ]
+  },
+  {
+   "name": "Latest Working",
+   "entries": [
+    "precise",
+    "working",
+    "latest"
+   ]
+  }
+ ]
+}</script>
+<script src="../assets/ruleorder.js"></script>
+
+<h2>5. Sources: what is confirmed and what is not</h2>
+<p class="note"><b>NotebookLM first (your rule).</b> I queried "Siemens Teamcenter PLM Knowledge Base" (23 sources). It says revision rules decide what Structure Manager shows (example <code>Latest Working - Date - 'Now'</code>) but has <b>no entry types or evaluation order</b>. So I searched the web: (a) the <b>Siemens Teamcenter 10.1 ITK Configuration Management reference</b> lists six entry kinds: working, status, override, date, unit number, precise (read via search summary only; the page is script-gated and would not open for me); (b) Siemens KB <a href="https://support.sw.siemens.com/en-US/okba/PL8665530/Working;-Any-Status-does-not-load-the-latest-released-revision/index.html">PL8665530</a> and <a href="https://support.sw.siemens.com/en-US/okba/PL8006724/Latest-Working-revision-rule-loading-the-wrong-component-revision/index.html">PL8006724</a> support working-first behavior and creation-date ordering. <b>Not confirmed by any Siemens page I could read:</b> the literal phrase "first match wins" and my per-rule entry lists. They are my model, consistent with those articles. Verify on your instance (lesson 7 hands-on tasks).</p>
+<p class="note"><b>About the NotebookLM visuals.</b> As you agreed, I added a short study note to your notebook as a new source ("Revision rules: entry types and evaluation (study note, 2026-12-02)"), labelled as my compilation. NotebookLM's infographic is therefore a restatement of my model, <b>not independent confirmation</b>. Its mind-map request failed (an error from NotebookLM), so there is no new mind map. Delete the note source in NotebookLM if you do not want it mixed with your course material.</p>
+
+<h2>6. Retrieval check</h2>
+<div id="quiz"></div>
+<script type="application/json" id="quiz-data">[
+ {
+  "q": "Axle: Rev A released, Rev B working (newer), imprecise line. Which rule loads Rev B?",
+  "options": [
+   "Any Status; Working",
+   "Working; Any Status",
+   "Both",
+   "Neither"
+  ],
+  "answer": 1,
+  "why": "Working comes first in Working; Any Status and matches Rev B. In Any Status; Working the Status entry matches Rev A first."
+ },
+ {
+  "q": "In the step-through, what do the red crosses on entries mean?",
+  "options": [
+   "Entry is disabled by an admin",
+   "Entry did not match, or was never reached",
+   "Entry caused an error",
+   "Entry is precise"
+  ],
+  "answer": 1,
+  "why": "An unmatched entry falls through to the next one; entries after the first match are never evaluated."
+ },
+ {
+  "q": "Gear has a line pinned to Rev A. The rule lists Precise first. Rev C is working. What loads?",
+  "options": [
+   "Rev C",
+   "Rev B",
+   "Rev A",
+   "Nothing"
+  ],
+  "answer": 2,
+  "why": "Precise is first and matches the pinned revision, so later entries are skipped."
+ },
+ {
+  "q": "Which statement best describes a revision rule?",
+  "options": [
+   "A user preference for the newest revision",
+   "An ordered decision list; the first matching entry picks the revision",
+   "A filter that shows all revisions",
+   "A workflow that releases revisions"
+  ],
+  "answer": 1,
+  "why": "Entries are tried in order and the first match decides (my model, consistent with Siemens KB articles; see sources)."
+ }
+]</script>
+<script src="../assets/quiz.js"></script>
+
+<footer>Stuck? Ask your teacher (me): how effectivity entries (date, unit number, override) change the picture, or what your site's rules contain.</footer>
+</main></body></html>

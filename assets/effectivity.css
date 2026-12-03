@@ -1,0 +1,17 @@
+/* Styles for effectivity.js */
+#ef{margin:1.5em 0;border:1px solid var(--rule);border-radius:10px;background:#fff;padding:1em;font-family:system-ui,sans-serif;font-size:.88rem}
+.ef-bar{display:flex;flex-wrap:wrap;gap:.5em;margin-bottom:.8em}
+.ef-bar select{font:inherit;max-width:100%}
+.ef-row{display:flex;align-items:center;gap:.6em;margin:.4em 0}
+.ef-lab{width:6.5em;flex:none;font-weight:600}
+.ef-track{position:relative;flex:1;height:2.2em;background:#f3f1ea;border-radius:6px;overflow:hidden}
+.ef-range{position:absolute;top:.25em;bottom:.25em;border:2px solid var(--rule);background:#eaf6ee;border-radius:5px;font-size:.72rem;line-height:1.4;padding:0 .4em;white-space:nowrap;overflow:hidden;opacity:.6}
+.ef-range.open{border-right-style:dashed}
+.ef-range.in{opacity:1;border-color:var(--ok)}
+.ef-range.win{background:#cfe9d7;border-color:var(--accent);box-shadow:0 0 0 2px #bfe0e1;opacity:1;font-weight:700}
+.ef-none{position:absolute;inset:.25em 0;font-size:.72rem;color:var(--muted);padding:0 .5em;line-height:1.6}
+.ef-none.win{color:var(--accent);font-weight:700}
+.ef-mark{position:absolute;top:0;bottom:0;width:2px;background:var(--bad);pointer-events:none}
+.ef-sl{display:block;margin:.8em 0 .2em}
+.ef-sl input{width:55%;vertical-align:middle}
+.ef-out{font:600 1rem Georgia,serif;margin:.6em 0 0;color:var(--accent)}

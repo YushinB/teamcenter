@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 10: Revision effectivity ranges</title>
+<link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/effectivity.css"></head>
+<body><main>
+<div class="kicker">Teamcenter Associate · Week 1 · Product structure</div>
+<h1>Lesson 10: Revision effectivity ranges, "which revision is valid at X"</h1>
+<p class="lede">Goal: in about 10 minutes, read a date or unit effectivity range, and predict which revision a rule configures for a target date or unit. Builds on <a href="0007-revision-rule-entries-first-match-wins.html">lesson 7</a> (rule entries) and <a href="0009-precise-and-imprecise.html">lesson 9</a> (precise vs imprecise). Terms: <a href="../reference/teamcenter-glossary.html">terminology reference</a>.</p>
+
+<div class="analogy"><b>Software analogy.</b> A temporal table with <code>valid_from</code> / <code>valid_to</code> columns, or semver ranges: each released revision declares "I am valid from X to Y", and the rule asks "which row is valid at this target?". A missing <code>valid_to</code> is an open-ended range.</div>
+
+<h2>1. The one idea</h2>
+<p>Until now a rule chose by <b>status</b> (working or released). <b>Effectivity</b> adds a second question for released revisions: <b>when or for which units is this revision valid?</b> The rule then needs a <b>target</b> (a date, or a unit number) to compare against the ranges.</p>
+<table>
+<tr><th></th><th>Date effectivity</th><th>Unit number effectivity</th></tr>
+<tr><td><b>Range is</b></td><td>from date to date</td><td>from unit to unit (serial numbers)</td></tr>
+<tr><td><b>End Item needed</b></td><td>no</td><td><b>yes, always</b>: units are counted per end product</td></tr>
+<tr><td><b>Open-ended</b></td><td>no end date</td><td><b>UP</b> (no upper unit), or <b>SO</b> (until stock out)</td></tr>
+<tr><td><b>Rule target default</b></td><td>today ("Now")</td><td>unit 0</td></tr>
+</table>
+<p>Where it lives: on the revision's <b>release status</b>, so <b>a working revision has no range at all</b>. You set the rule's target with <b>Tools &gt; Revision Rule &gt; Set Date/Unit/End Item</b>.</p>
+
+<h2>2. Practice: slide the target, watch the first valid revision</h2>
+<p><b>Try in order:</b> (1) <i>Bracket handover</i>, slide the target across 2026-06 and 2026-07; (2) switch to the rule that ignores effectivity; (3) <i>A gap</i>: slide into the gap; (4) <i>Units</i>: slide to 100, 101, then change the End Item to Car-Y. The red line is the target, green outline = range contains it, thick teal = the revision that loads.</p>
+<div id="ef"></div>
+<script type="application/json" id="ef-data">
+{
+ "scenarios": [
+  {"name": "Bracket handover (dates)", "axis": {"kind": "date", "min": 0, "max": 17, "base": [2026, 1]}, "endItems": null,
+   "revs": [{"id": "A", "status": "Released", "from": 0, "to": 5}, {"id": "B", "status": "Released", "from": 6, "to": null}, {"id": "C", "status": null}]},
+  {"name": "A gap between ranges (dates)", "axis": {"kind": "date", "min": 0, "max": 17, "base": [2026, 1]}, "endItems": null,
+   "revs": [{"id": "A", "status": "Released", "from": 0, "to": 2}, {"id": "B", "status": "Released", "from": 6, "to": null}]},
+  {"name": "Units with End Items", "axis": {"kind": "unit", "min": 1, "max": 200}, "endItems": ["Car-X", "Car-Y"],
+   "revs": [{"id": "A", "status": "Released", "from": 1, "to": 100, "endItem": "Car-X"}, {"id": "B", "status": "Released", "from": 101, "to": null, "endItem": "Car-X"}, {"id": "C", "status": "Released", "from": 1, "to": null, "endItem": "Car-Y"}, {"id": "D", "status": null}]}
+ ]
+}
+</script>
+<script src="../assets/effectivity.js"></script>
+<p class="analogy"><b>Surprise worth remembering.</b> In the gap scenario, <b>nothing loads</b>. Effectivity does not fall back to the nearest range: if no entry in the rule matches, no revision is configured, the same "no match" idea as an imprecise line against a Precise-only rule (<a href="0007-revision-rule-entries-first-match-wins.html">lesson 7</a>). Real rules can add later entries as a fallback.</p>
+
+<h2>3. Two things not to confuse</h2>
+<ul>
+<li><b>Revision effectivity</b> (this lesson) is about <i>which revision</i> of an Item is valid. It is read by the rule's Date / Unit Number entries.</li>
+<li><b>Occurrence effectivity</b> is about <i>which BOM lines</i> exist for a date or unit, used for 150% BOMs and variants (see this <a href="https://saratech.com/2020/04/unit-effectivity-in-teamcenter/">Saratech walkthrough</a>, a Siemens partner, secondary). Different mechanism; not covered here.</li>
+</ul>
+
+<p class="note"><b>Sources and honesty.</b> <b>NotebookLM first (your rule):</b> with my own study note excluded, your course sources only say that Structure Manager uses effectivity to configure BOMs and align variants with production phases. They give <b>no range, end item or rule-entry mechanics</b>. <b>Siemens-hosted:</b> the <a href="https://www.plm.automation.siemens.com/fr_fr/Images/express_user_training_tcm68-141787.pdf">Teamcenter Express training manual</a> (chapter 5, which I read directly) shows the rule <i>Released; Config by Date</i>, which loads the item revision with a release status of Released and an effectivity range that includes the date you set via <i>Tools &gt; Revision Rule &gt; Set Date/Unit/End Item</i>. It says the rule list is a training example and your site may differ, and Teamcenter Express is an older product. <b>Search summaries only (could not open pages):</b> unit effectivity always needs an End Item, open-ended UP/SO, and target defaults (Siemens ITK reference and a Siemens "Using Teamcenter" manual copy); effectivity stored on the release status (PLM Coach and TCPLMBASICS, secondary). <b>Not found anywhere:</b> what happens when two revisions' ranges overlap on the target; the widget says so instead of guessing. <b>My simplification:</b> the widget models only "Released + range contains target (+ same End Item)" and a status-only rule.</p>
+
+<h2>4. Hands-on on your live instance</h2>
+<ul class="tasks">
+<li><label><input type="checkbox"> In Structure Manager, open <b>Tools &gt; Revision Rule &gt; Set Date/Unit/End Item</b> (or your Active Workspace equivalent). Note what fields it offers and its default date and unit.</label></li>
+<li><label><input type="checkbox"> Find a released revision in a test or training data set and look at its release status for an effectivity range. Is it date, unit, or none? Is the end open?</label></li>
+<li><label><input type="checkbox"> Does your site have a rule with Date or Unit in its name (like <i>Released; Config by Date</i>)? Tell me its exact name and entries.</label></li>
+</ul>
+<p>View only: do not edit effectivity on shared released data.</p>
+
+<h2>5. Retrieval check (answer from memory)</h2>
+<div id="quiz"></div>
+<script type="application/json" id="quiz-data">
+[
+ {"q": "Where is a revision's effectivity range stored?",
+  "options": ["In the Item's name field", "Inside the revision rule itself", "On the revision's release status", "On the dataset's file only"],
+  "answer": 2,
+  "why": "Effectivity belongs to the release status, which is why a working revision has none (secondary sources, see the note)."},
+ {"q": "Rev A is valid 2026-01 to 2026-06; Rev B from 2026-07, open-ended. Rule Released; Config by Date, target 2026-09. What loads?",
+  "options": ["Rev B, open-ended from July", "Rev A, the older revision", "Both A and B together", "Neither revision loads"],
+  "answer": 0,
+  "why": "2026-09 is inside Rev B's open-ended range and outside Rev A's."},
+ {"q": "Same ranges, target 2025-11, before both ranges start. What loads?",
+  "options": ["Rev A, the nearest range", "Rev B, the open range", "The last created revision", "No revision is configured"],
+  "answer": 3,
+  "why": "No range contains the target, so nothing matches. Effectivity does not snap to the nearest range."},
+ {"q": "Which kind of effectivity always needs an End Item?",
+  "options": ["Date effectivity", "Unit number effectivity", "Both of these kinds", "Neither of these kinds"],
+  "answer": 1,
+  "why": "Unit numbers count units of an end product, so an End Item is required. Date effectivity can be set without one."},
+ {"q": "A working revision has no release status. Rule Released; Config by Date, any date. Does it load?",
+  "options": ["Yes, if newest created", "Yes, if its date is open", "No, it is not released", "No, unless it is precise"],
+  "answer": 2,
+  "why": "The rule needs a released revision with a range containing the target; a working revision has neither."}
+]
+</script>
+<script src="../assets/quiz.js"></script>
+
+<h2>Read next</h2>
+<p>Primary source: the Siemens <a href="https://www.plm.automation.siemens.com/fr_fr/Images/express_user_training_tcm68-141787.pdf">Teamcenter Express training manual</a>, chapter 5, "Revision rules" (pages 5-14 to 5-16). Then look for the Structure Manager help for your Teamcenter version on revision effectivity. Next lesson (planned): the release workflow that creates the release status these ranges hang on.</p>
+
+<footer>Stuck? Ask your teacher (me): how End Items resolve down an assembly, what happens with overlapping ranges, or what your site's Date/Unit rules contain. Tell me what you found in the hands-on steps.</footer>
+</main></body></html>

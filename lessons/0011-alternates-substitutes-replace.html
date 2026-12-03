@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 11: Alternate, substitute, replace</title>
+<link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/partswap.css"></head>
+<body><main>
+<div class="kicker">Teamcenter Associate · Week 1 · Product structure</div>
+<h1>Lesson 11: Alternate, substitute, replace</h1>
+<p class="lede">Goal: given "Part B can be used instead of Part A", pick the right mechanism by asking <b>where it should apply</b>. About 15 minutes. Builds on <a href="0004-opening-and-viewing-product-structures.html">lesson 4</a> (BOM line, occurrence). Cheat sheet: <a href="../reference/part-interchange.html">part interchange</a>.</p>
+
+<div class="analogy"><b>Software analogy.</b> Global alternate: a project-wide rule "library A may be satisfied by B". Substitute: the same permission at one call site only. Replace: you edit that call site, so it now calls B.</div>
+
+<h2>Why interchange parts?</h2>
+<p>Several vendors may supply acceptable parts, or a shortage may force manufacturing to use a replacement. Such parts usually have a very similar form and fit and the same function (<a href="https://www.youtube.com/watch?v=vo7GfshuFq4">video</a>).</p>
+
+<h2>The bulb story</h2>
+<p>A halogen bulb is used in many assemblies across products.</p>
+<ul>
+<li><b>Alternate:</b> you name an LED bulb as its alternate. LED may now be used instead of halogen in all of those assemblies, whatever the product or variant.</li>
+<li><b>Substitute:</b> in one product's lighting assembly only, you name a xenon bulb as substitute for the halogen bulb. Elsewhere, that setting gives xenon no permission.</li>
+</ul>
+<p class="analogy"><b>Anywhere → alternate. Only here → substitute.</b> More pictures: <a href="../reference/global-alternates-vs-substitutes.html">the bulb example sheet</a>.</p>
+
+<h2>1. Three tools, one question</h2>
+<table>
+<tr><th></th><th>Global alternate</th><th>Substitute</th><th>Replace</th></tr>
+<tr><td><b>Attached to</b></td><td>the Item (part)</td><td>one occurrence (BOM line) in one assembly</td><td>nothing extra: it edits the line</td></tr>
+<tr><td><b>Applies</b></td><td>everywhere A is used, any revision</td><td>only that line</td><td>where you perform it</td></tr>
+<tr><td><b>A still in the structure?</b></td><td>yes</td><td>yes</td><td>no</td></tr>
+<tr><td><b>Means</b></td><td>"B is always acceptable for A"</td><td>"B is acceptable for A here"</td><td>"use B instead of A here"</td></tr>
+</table>
+<h3>Global alternate rules</h3>
+<table>
+<tr><th>Rule</th><th>Bulb example</th></tr>
+<tr><td><b>One-way</b></td><td>LED is an alternate of halogen. Halogen is not thereby an alternate of LED.</td></tr>
+<tr><td><b>One part, many</b></td><td>LED can be an alternate of both halogen and xenon.</td></tr>
+<tr><td><b>Not shared</b></td><td>That does not make xenon an alternate of halogen.</td></tr>
+<tr><td><b>Not chained</b></td><td>Xenon is an alternate of LED, LED of halogen. Xenon is still not an alternate of halogen.</td></tr>
+<tr><td><b>Travels with the part</b></td><td>Reuse the halogen bulb in a new assembly and its alternates come too.</td></tr>
+</table>
+<h3>Substitute rules</h3>
+<ul>
+<li>One occurrence can have <b>several substitutes</b>.</li>
+<li>All of them <b>share that occurrence's attributes</b> (the placement data of the line).</li>
+</ul>
+<p>Sources: <a href="https://www.youtube.com/watch?v=vo7GfshuFq4">video</a>; the one-way, not-shared and not-chained rules also appear in a <a href="https://teamcenter-open-gate.blogspot.com/2016/11/teamcenter-unified-architecture-manage.html">2016 practitioner blog</a>.</p>
+
+<h2>2. Try it: predict first, then click</h2>
+<p>Cart and Trolley use Part A; Rack uses Part B. Before each button, say which of the three assemblies will be affected.</p>
+<div id="ps"></div>
+<script src="../assets/partswap.js"></script>
+
+<h3>Work these out before opening the answers</h3>
+<ol>
+<li>A resistor from vendor X may be used wherever vendor Y's resistor appears, in all products.</li>
+<li>This month, one bracket position in one gearbox may take either of two other brackets.</li>
+<li>Engineering decides the pump assembly will use a new seal from now on, not the old one.</li>
+</ol>
+<details><summary>Answers</summary><p>1. Global alternate: Y gets X as its alternate (add the reverse separately if needed). 2. Two substitutes on that one occurrence. 3. Replace: the design itself changes.</p></details>
+
+<h2>3. Where the commands are</h2>
+<ul>
+<li><b>Substitute (Structure Manager):</b> select the BOM line, then <b>Edit &gt; Define Substitute Components</b>. One listed substitute can be made <b>preferred</b>, which is then the one displayed in the structure.</li>
+<li><b>Global alternate:</b> managed on the part itself (list, add, remove). I could not confirm the menu path; find it on your instance.</li>
+<li><b>Replace:</b> select the component in the structure and replace it. In Active Workspace you can add, remove or replace parts by bulk editing; for a part used in many structures there is a <b>mass update</b> tool that works inside a change context (<a href="https://blogs.sw.siemens.com/teamcenter/product-structures-teamcenter/">Siemens blog, 2023</a>). Without edit rights, you can propose the change as <b>markup</b> (redlines).</li>
+</ul>
+<p class="analogy"><b>My inference, verify it.</b> Replace changes the assembly's structure, so on a released (write-protected) parent you would expect to <a href="0006-revision-control-and-revision-rules.html">revise</a> first.</p>
+
+<p class="note"><b>Sources.</b> <b>NotebookLM (queried first):</b> your course sources do not explain global alternates, substitutes or the Replace command. <b>Video</b> (added to the notebook afterwards; transcript only, publisher not verified as Siemens): reasons, bulb example, rules. <b>Siemens:</b> only the 2023 blog above, which covers replace and mass update, not alternates or substitutes. <b>Secondary:</b> the 2016 blog (definitions, scope, one-way rules). <b>Search summaries only, pages not read:</b> the <i>Edit &gt; Define Substitute Components</i> path and the Replace procedure (Teamcenter 10.1 Structure Manager guide) and preferred-substitute display. <b>Not found:</b> whether a substitute pins a revision, quantity behaviour, required access, replace-all options, relevant preferences. Menu names may differ in your version.</p>
+
+<h2>4. Hands-on (test data only)</h2>
+<ul class="tasks">
+<li><label><input type="checkbox"> Create two test parts A and B and two small assemblies that both use A.</label></li>
+<li><label><input type="checkbox"> Add B as a substitute on one assembly's line. Open the other: is B offered there?</label></li>
+<li><label><input type="checkbox"> Add B as a global alternate of A. Note the menu path. Then check whether A appears as an alternate of B.</label></li>
+<li><label><input type="checkbox"> Replace A with B in one assembly. What options does the dialog offer?</label></li>
+</ul>
+
+<h2>5. Retrieval check (answer from memory)</h2>
+<div id="quiz"></div>
+<script type="application/json" id="quiz-data">
+[
+ {"q":"A supplier shortage affects one position in one assembly only. B may be used there. Which tool?",
+  "options":["Global alternate","Line substitute","Replace command","Revise the Item"],"answer":1,
+  "why":"The permission is limited to one occurrence, and A stays the designed part."},
+ {"q":"B is a global alternate of A. Is A now a global alternate of B?",
+  "options":["Yes, both directions","Yes, after release","No, it is one-way","No, unless precise"],"answer":2,
+  "why":"Define the reverse relation separately if you need it."},
+ {"q":"B is a global alternate of A, and C of B. Is C an alternate of A?",
+  "options":["No, never chained","Yes, by chaining","Yes, if released","No, until revised"],"answer":0,
+  "why":"The relation is not chained."},
+ {"q":"After which action is A no longer on the Cart line?",
+  "options":["Add an alternate","Add a substitute","Prefer a revision","Replace component"],"answer":3,
+  "why":"Replace edits the structure; the other mechanisms record what else is acceptable."},
+ {"q":"Screws are interchangeable in every product that uses them. Which tool fits?",
+  "options":["Line substitute","Global alternate","Replace command","Revision rule"],"answer":1,
+  "why":"One relation on the Item covers every place it is used."}
+,
+ {"q":"One occurrence already has a substitute. Can you add a second one?",
+  "options":["No, only one","Yes, several","Only if global","Only if revised"],"answer":1,
+  "why":"One occurrence can have several substitutes; they share its occurrence attributes."},
+ {"q":"LED is an alternate of halogen and of xenon. Is xenon an alternate of halogen?",
+  "options":["Yes, it is shared","Yes, if released","Only in one BOM","No, not shared"],"answer":3,
+  "why":"Alternate relationships are not shared."}
+]
+</script>
+<script src="../assets/quiz.js"></script>
+
+<h2>Do not confuse with</h2>
+<p>A <b>revision rule</b> (<a href="0008-revision-rule-visualized.html">lesson 8</a>) picks a revision of the <i>same</i> Item. Alternates, substitutes and replace involve a <i>different</i> Item.</p>
+
+<h2>Read next</h2>
+<p>Watch first: the <a href="https://www.youtube.com/watch?v=vo7GfshuFq4">video</a> (plain definitions). Primary source: the Structure Manager help <b>for your Teamcenter version</b>, sections on global alternates, substitute components and replacing a component. That is the authority for everything marked unconfirmed above.</p>
+<footer>Ask your teacher (me) anything. Tell me what the hands-on showed, especially the menu paths, and I will correct the cheat sheet.</footer>
+</main></body></html>

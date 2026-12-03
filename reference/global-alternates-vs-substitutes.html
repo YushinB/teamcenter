@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Global alternates vs substitutes, the bulb example</title><link rel="stylesheet" href="../assets/style.css">
+<style>svg{width:100%;height:auto;font:14px system-ui,sans-serif}svg rect{fill:#fff;stroke:#00757a}svg path{stroke:#00757a;stroke-width:2;fill:none;marker-end:url(#a)}svg .no{stroke:#a8321f;stroke-dasharray:6 5}svg text{fill:#1d1f23;text-anchor:middle}figure{margin:1.5em 0}figcaption{font-size:.9rem;color:var(--muted)}</style></head>
+<body><main>
+<div class="kicker">Teamcenter reference</div>
+<h1>Global alternates vs substitutes</h1>
+<p class="lede">Told with light bulbs, following the video <a href="https://www.youtube.com/watch?v=vo7GfshuFq4">Global Alternate vs Substitute in Teamcenter</a>.</p>
+
+<h2>Why swap parts at all?</h2>
+<p>Several vendors may supply acceptable parts, or a shortage may force manufacturing to use a replacement. Such parts usually have a very similar <b>form and fit</b> and the <b>same function</b>. Teamcenter records them in one of two ways.</p>
+<table>
+<tr><th></th><th>Global alternate ("alternate")</th><th>Substitute</th></tr>
+<tr><td><b>In one line</b></td><td>Interchangeable <b>in every assembly</b></td><td>Interchangeable <b>in one assembly only</b></td></tr>
+<tr><td><b>Set against</b></td><td>the part</td><td>an occurrence of the part</td></tr>
+<tr><td><b>Depends on product or variant?</b></td><td>No</td><td>Yes, tied to that assembly</td></tr>
+</table>
+
+<h2>Global alternate</h2>
+<p>A halogen bulb is used in many assemblies across products. Make the LED bulb its alternate, and LED may be used instead of halogen <b>in all of them</b>.</p>
+<svg width="0" height="0" style="position:absolute"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#555;stroke:none;marker-end:none"/></marker></defs></svg>
+<h3>The rules (arrow means "may replace")</h3>
+<figure><svg viewBox="0 0 500 90" role="img" aria-label="LED may replace halogen, but halogen may not replace LED"><rect x="10" y="25" width="120" height="40" rx="6"/><text x="70" y="50">LED</text><rect x="370" y="25" width="120" height="40" rx="6"/><text x="430" y="50">Halogen</text><path d="M130 35H368"/><text x="250" y="27">yes</text><path class="no" d="M370 55H132"/><text x="250" y="76">not automatically</text></svg><figcaption><b>1. One direction only.</b></figcaption></figure>
+<figure><svg viewBox="0 0 500 140" role="img" aria-label="LED may replace both halogen and xenon, but xenon may not replace halogen"><rect x="10" y="50" width="120" height="40" rx="6"/><text x="70" y="75">LED</text><rect x="370" y="5" width="120" height="40" rx="6"/><text x="430" y="30">Halogen</text><rect x="370" y="95" width="120" height="40" rx="6"/><text x="430" y="120">Xenon</text><path d="M130 62L368 25"/><path d="M130 78L368 115"/><path class="no" d="M430 95V47"/><text x="390" y="75">no</text></svg><figcaption><b>2. Not shared.</b> One part can be the alternate of several parts, but those parts do not become alternates of each other.</figcaption></figure>
+<figure><svg viewBox="0 0 500 120" role="img" aria-label="Xenon replaces LED and LED replaces halogen, but xenon does not replace halogen"><rect x="10" y="10" width="110" height="40" rx="6"/><text x="65" y="35">Xenon</text><rect x="195" y="10" width="110" height="40" rx="6"/><text x="250" y="35">LED</text><rect x="380" y="10" width="110" height="40" rx="6"/><text x="435" y="35">Halogen</text><path d="M120 30H193"/><path d="M305 30H378"/><path class="no" d="M65 50Q250 130 433 52"/><text x="250" y="112">no chain</text></svg><figcaption><b>3. No chain.</b></figcaption></figure>
+<p><b>4. It travels with the part.</b> Reuse the halogen bulb in a new assembly and its alternates come along.</p>
+
+<h2>Substitute</h2>
+<p>A product's lighting assembly uses the halogen bulb by default. Set the xenon bulb as its substitute <b>there</b>. In any other assembly, xenon may not be used in place of halogen on the strength of that setting.</p>
+<ul>
+<li>One occurrence can have <b>several substitutes</b>.</li>
+<li>All substitutes of an occurrence <b>share the same occurrence attributes</b> (the placement data of that line; see <a href="teamcenter-glossary.html">glossary: Occurrence</a>).</li>
+</ul>
+
+<h2>Remember</h2>
+<p class="analogy"><b>Anywhere → alternate. Only here → substitute.</b></p>
+
+<h2>Check yourself (cover the page first)</h2>
+<ol>
+<li>LED is an alternate for halogen. Is halogen an alternate for LED?</li>
+<li>Where can a substitute be used?</li>
+<li>Xenon replaces LED, LED replaces halogen. Does xenon replace halogen?</li>
+</ol>
+<details><summary>Answers</summary><p>1. Not automatically. 2. Only in the assembly where it was set. 3. No, alternates do not chain.</p></details>
+
+<p class="note"><b>Source.</b> The video above, read through NotebookLM's transcript only, so I have not seen its slides; the diagrams are my own. The video's publisher is not verified as Siemens. The transcript spells xenon "Zenon". Menu steps and the Replace command are not in this video: see <a href="part-interchange.html">the part interchange sheet</a> and <a href="../lessons/0011-alternates-substitutes-replace.html">lesson 11</a>.</p>
+<footer>Ask your teacher (me) if any rule is unclear.</footer>
+</main></body></html>

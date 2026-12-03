@@ -68,3 +68,49 @@
 - [Swoosh Technologies: How to Create Revisions in Teamcenter](https://www.swooshtech.com/2021/02/25/how-to-create-revisions-in-teamcenter/)
   Practitioner blog (secondary). Use for: Revise walkthrough; verify against official docs.
 - Gap: no official Siemens page yet for Revise copy rules, check-out/check-in, or the full revision-rule entry list (Status, Override, effectivity). Find these in the Teamcenter documentation for the user's version.
+
+## Added 2026-12-02 (revision rule entries)
+- [Siemens KB PL8665530: "Working; Any Status" does not load the latest released revision](https://support.sw.siemens.com/en-US/okba/PL8665530/Working;-Any-Status-does-not-load-the-latest-released-revision/index.html)
+  Official. Needs login/browser. Use for: working-first logic, creation-date ordering. Read only via search summary so far.
+- [Siemens KB PL8006724: Latest Working loading the wrong component revision](https://support.sw.siemens.com/en-US/okba/PL8006724/Latest-Working-revision-rule-loading-the-wrong-component-revision/index.html)
+  Official. Use for: precise term inside rules, working beats a higher released revision.
+- [Siemens KB PL8523047: latest revision followed by released date](https://support.sw.siemens.com/en-US/okba/PL8523047/Is-there-a-way-to-configure-the-revision-rule-by-the-latest-revision-followed-by-the-released-date/index.html)
+  Official. Use for: entry order effects.
+- NotebookLM "Siemens Teamcenter PLM Knowledge Base" (id 5f4d9a1b-3a16-4c4f-b2fa-453ed5c6615b): overview sources only; no entry-type detail. Query it first (see CLAUDE.md).
+- Gap: official entry-type reference (Override, effectivity, creation date) still missing; add a Siemens documentation PDF to the notebook if found.
+
+## Added 2026-12-02 (revision rule visual)
+- Siemens Teamcenter 10.1 ITK reference, Configuration Management (support.industrysoftware.automation.siemens.com/docs/teamcenter/10.1/help/en_US/custom/ITKFunction/group___c_f_m.html)
+  Official, but the page is script-gated; read only via search summary. Lists six revision rule entry types: working, status, override, date, unit number, precise. Use for: entry-type names.
+- NotebookLM notebook now holds my own source "Revision rules: entry types and evaluation (study note, 2026-12-02)" (id b252afbe-3a88-48b1-9710-6cf765cb2cd5). It is my compilation, not a Siemens document; delete it if you want the notebook to stay pure course material.
+
+## Added 2026-12-02 (precise / imprecise)
+- [Siemens Designcenter blog: Teamcenter BVR Precision, the fork in the road](https://blogs.sw.siemens.com/designcenter/teamcenter-bvr-precision-how-to-deal-with-the-fork-in-the-road/)
+  Official blog. Read via search fragments only. Use for: precise for migration/released data; imprecise for form-fit-function cases.
+- [Siemens KB PL8008576: import NX data into TC with Precise revision rule](https://support.sw.siemens.com/en-US/okba/PL8008576/How-to-import-NX-data-into-TC-with-Precise-revision-rule/index.html) and [PL8001709: Set Precise on Save in NX 12](https://support.sw.siemens.com/en-US/okba/PL8001709/Where-is-Save-Precise-Assembly-in-NX12/index.html) and [PL8002610: Precise Only rule gives unexpected result](https://support.sw.siemens.com/en-US/okba/PL8002610/Revision-rule-Precise-only-does-not-give-expected-result/index.html)
+  Official; need browser/login. Use for: TC_BOM_Precision_Preference, NX save-as-precise, Precise Only rule pitfalls.
+- [Siemens Community: Precise in Structure Manager](https://community.sw.siemens.com/s/question/0D54O000061x6p5SAA/precise-in-structure-manager)
+  Secondary. Use for: Toggle Precise/Imprecise menu path and shortcut, sub-assembly behavior. Verify on the live instance.
+- Gap: no official Structure Manager guide page read directly for the toggle command, colors or BVR terminology.
+
+## Added 2026-12-02 (revision effectivity)
+- [Siemens Teamcenter Express Collaborative PDM training manual (PDF)](https://www.plm.automation.siemens.com/fr_fr/Images/express_user_training_tcm68-141787.pdf)
+  Siemens-hosted; read directly (pdftotext). Chapter 5 pp. 5-14 to 5-16 lists example rules incl. "Released; Config by Date" (released + effectivity range containing the date set via Tools > Revision Rule > Set Date/Unit/End Item) and Table 5-1 entry lists ("Latest Working: Precise, Working, Has Status"). Training example for the older Teamcenter Express; your site's rules may differ. Use for: effectivity in rules; supports the entry-order model of lesson 7.
+- [Siemens Teamcenter 10.1 services reference: EffectivityManagement](https://support.industrysoftware.automation.siemens.com/docs/teamcenter/10.1/help/en_US/custom/services_reference/java/docs/strong/com/fnd0/services/strong/configfiltercriteria/_2011_06/EffectivityManagement.html)
+  Official API reference; search summary only. Use for: unit and date effectivity ranges as RevisionRule configuration criteria.
+- [Saratech: Understanding Unit Effectivity in Teamcenter](https://saratech.com/2020/04/unit-effectivity-in-teamcenter/)
+  Partner video transcript (secondary). Use for: occurrence effectivity example with unit ranges (150% BOM); not revision effectivity.
+- Gaps: no official page read for how overlapping ranges resolve, how End Items resolve down an assembly, or the exact Structure Manager / Active Workspace effectivity dialogs for your version; unit/UP/SO and end-item rules came from search summaries.
+
+## Added 2026-12-02 (data-model analogy deck)
+- NotebookLM notebook now also holds my own source "Teamcenter data model by software analogies (study note, 2026-12-02)" (id 757450ac-14eb-4aa8-b8d0-c3887da4eb9e), written in Vietnamese. It labels each point as source definition, secondary, or analogy. It is my compilation, not a Siemens document. Slide deck artifact id e371f85e-39a2-4344-8607-85b328657abc (Vietnamese, presenter slides).
+- Gap: BOM view, BOM view revision, occurrence and named reference have no Siemens page read; only secondary sources (PLM Coach, community posts, an Integration Toolkit guide copy).
+
+## Added 2026-12-03 (alternates, substitutes, replace)
+- [Teamcenter Open Gate: Manage Global Alternates and Substitute (2016)](https://teamcenter-open-gate.blogspot.com/2016/11/teamcenter-unified-architecture-manage.html)
+  Secondary. Use for: definitions, scope, one-way / not chained rules.
+- [Siemens blog: Efficiently author product structures in Active Workspace (2023)](https://blogs.sw.siemens.com/teamcenter/product-structures-teamcenter/)
+  Official. Use for: replace, mass update, markup. Does not cover alternates or substitutes.
+- Gap: no Structure Manager guide read (studylib returned 429, manualzz 403). NotebookLM has no coverage. Add the guide for your version to the notebook.
+- [Video: Global Alternate vs Substitute in Teamcenter](https://www.youtube.com/watch?v=vo7GfshuFq4) (added to NotebookLM 2026-12-03, source id 94c29a4f-9669-471d-ac3f-cdba3f1c09da)
+  Publisher not verified. Use for: plain definitions, bulb example, one-way / not shared / not chained, multiple substitutes sharing occurrence attributes. User likes this style.

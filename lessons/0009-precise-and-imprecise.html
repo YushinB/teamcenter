@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 9: Precise and imprecise structures</title>
+<link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/precision.css"></head>
+<body><main>
+<div class="kicker">Teamcenter Associate · Week 1 · Product structure</div>
+<h1>Lesson 9: Precise and imprecise, what the BOM actually stores</h1>
+<p class="lede">Goal: in about 10 minutes, state what a precise vs an imprecise BOM stores, predict what loads after a new revision appears, and know where the setting lives. Earlier lessons covered the <i>rule</i> side (<a href="0006-revision-control-and-revision-rules.html">6</a>, <a href="0007-revision-rule-entries-first-match-wins.html">7</a>, <a href="0008-revision-rule-visualized.html">8</a>). This one covers the <i>stored</i> side. Terms: <a href="../reference/teamcenter-glossary.html">terminology reference</a>.</p>
+
+<div class="analogy"><b>Software analogy.</b> A lockfile. An <b>imprecise</b> BOM is like declaring <code>axle = "*"</code>: the resolver (revision rule) picks a version every time you open it. A <b>precise</b> BOM is like a lockfile with <code>axle = "A"</code> saved: opening it gives the locked version, as long as the resolver honors the lock.</div>
+
+<h2>1. The one idea</h2>
+<p>Precision is a property of the <b>parent assembly's BOM view revision</b> (BVR), not of the child. It decides what each child line <i>stores</i>:</p>
+<table>
+<tr><th></th><th>Imprecise</th><th>Precise</th></tr>
+<tr><td><b>Child line stores</b></td><td>the <b>Item</b> only</td><td>a specific <b>Item Revision</b></td></tr>
+<tr><td><b>Who picks the revision</b></td><td>the revision rule, every time</td><td>the saved pin (if the rule has a Precise entry)</td></tr>
+<tr><td><b>New revision of the child appears</b></td><td>structure can show it at once</td><td>structure keeps showing the pinned one</td></tr>
+<tr><td><b>Typical use</b></td><td>active design</td><td>released, frozen configurations</td></tr>
+</table>
+<p>This connects to lesson 7: the <b>Precise entry</b> in a rule is the half that <i>reads</i> the pin. A pin with no Precise entry in the rule is ignored.</p>
+
+<h2>2. Practice: lock, drift, unlock</h2>
+<p>Everything starts imprecise. <b>Try in order:</b> (1) tick <i>BOM is precise</i> on <b>Car</b>; (2) press <i>+ new revision</i> on <b>Axle</b> and watch the drift note; (3) switch to the rule with no Precise entry; (4) tick precise on <b>Axle</b> too and add a revision to <b>Bolt</b>. Each message tells you why.</p>
+<div id="pv"></div>
+<script type="application/json" id="pv-data">
+{
+ "root": "Car",
+ "items": {
+  "Car":     {"revs": [{"id": "A", "status": "Released"}], "children": ["Axle", "Bracket"], "precise": false, "saved": {}},
+  "Axle":    {"revs": [{"id": "A", "status": "Released"}], "children": ["Bolt"], "precise": false, "saved": {}},
+  "Bracket": {"revs": [{"id": "A", "status": "Released"}], "children": [], "precise": false, "saved": {}},
+  "Bolt":    {"revs": [{"id": "A", "status": "Released"}], "children": [], "precise": false, "saved": {}}
+ }
+}
+</script>
+<script src="../assets/precision.js"></script>
+<p class="analogy"><b>Surprise worth remembering.</b> Making <b>Car</b> precise does not pin <b>Bolt</b>: Bolt hangs under Axle, and Axle's own BOM is a separate flag. Sources agree that each sub-assembly is set individually.</p>
+
+<h2>3. Where it lives in the real system</h2>
+<table>
+<tr><th>Question</th><th>Answer</th><th>Source quality</th></tr>
+<tr><td>Toggle in Structure Manager</td><td><b>Edit &gt; Toggle Precise/Imprecise</b> (Ctrl+Shift+F), then <b>save the BOM</b>; needs write access</td><td>Siemens Community posts (secondary); confirm on your menu</td></tr>
+<tr><td>Default for new BVRs</td><td>Preference <code>TC_BOM_Precision_Preference</code>, default <b>Imprecise</b></td><td>Preference name in a <a href="https://support.sw.siemens.com/en-US/okba/PL8008576/How-to-import-NX-data-into-TC-with-Precise-revision-rule/index.html">Siemens KB</a> (set to Precise before importing NX data); default value from forum/guide summaries</td></tr>
+<tr><td>In NX</td><td>Precise storage is chosen with <b>Set Precise on Save</b> in Assembly Navigator (NX 12 wording)</td><td><a href="https://support.sw.siemens.com/en-US/okba/PL8001709/Where-is-Save-Precise-Assembly-in-NX12/index.html">Siemens KB PL8001709</a>, title and summary only</td></tr>
+<tr><td>How you can tell</td><td>Lines are colored differently, but <b>colors are site-configurable</b> (preference <code>PSEImpreciseColorPref</code>); sources disagree on the defaults</td><td>Community and interview-guide posts (secondary)</td></tr>
+<tr><td>Who sets precise</td><td>Often a <b>workflow at release</b>, not the user; ask your admin</td><td>Community answer (secondary)</td></tr>
+<tr><td>Cloning</td><td>A clone of a precise structure is precise; imprecise stays imprecise</td><td>Community (secondary)</td></tr>
+</table>
+
+<h2>4. Which to choose, per Siemens</h2>
+<p>A Siemens Designcenter blog post, <a href="https://blogs.sw.siemens.com/designcenter/teamcenter-bvr-precision-how-to-deal-with-the-fork-in-the-road/">"Teamcenter BVR Precision… How to Deal with the Fork in the Road"</a>, recommends migrating in <b>precise</b> mode so released data records exactly which revisions were reviewed and released, while noting imprecise still suits cases where a newer revision meets form, fit and function. Same trade-off as the table in section 1: <b>traceability vs automatic updates</b>.</p>
+
+<p class="note"><b>Sources and honesty.</b> <b>NotebookLM first (your rule):</b> your course sources do not cover precise vs imprecise UI or storage. Its answer to my query was drawn only from the <i>study note I added last turn</i>, which is my own compilation, so it adds no independent confirmation. <b>Web:</b> I read only search-result summaries, not the full pages (Siemens KB pages need a login). Confirmed by Siemens-hosted text in summaries: the "as saved" idea and migrating precise (Designcenter blog), the precision preference and NX "Set Precise on Save" (KBs). <b>Secondary only</b> (Siemens Community and third-party posts, e.g. <a href="https://community.sw.siemens.com/s/question/0D54O000061x6p5SAA/precise-in-structure-manager">this thread</a>): the menu path and shortcut, sub-assembly behavior, cloning, release-workflow setting, colors. <b>My simplification:</b> the sandbox treats "save as precise" as pinning the revisions currently shown, and uses one precision flag per Item; real BVRs are per revision. Flagged, not verified on your instance.</p>
+
+<h2>5. Hands-on on your live instance</h2>
+<ul class="tasks">
+<li><label><input type="checkbox"> Open a small assembly in Structure Manager. Find the Toggle Precise/Imprecise command and note the exact menu path. Is the assembly precise or imprecise now? How can you tell (colors, columns)?</label></li>
+<li><label><input type="checkbox"> Ask a colleague or admin: what is your site's <code>TC_BOM_Precision_Preference</code> value, and does a release workflow set precise?</label></li>
+<li><label><input type="checkbox"> View only: do not toggle shared released structures. Use a test assembly of your own if you want to try the toggle.</label></li>
+</ul>
+
+<h2>6. Retrieval check (answer from memory)</h2>
+<div id="quiz"></div>
+<script type="application/json" id="quiz-data">
+[
+ {"q": "What does one child line store in a precise assembly's BOM?",
+  "options": ["Only the child Item name", "A specific saved revision", "The active revision rule", "The release status only"],
+  "answer": 1,
+  "why": "Precise means the line stores a specific Item Revision. Imprecise lines store only the Item."},
+ {"q": "Car is precise with Axle Rev A saved. Axle Rev B (working) is created. The rule has a Precise entry. What shows?",
+  "options": ["Rev A, the pinned one", "Rev B, the working one", "Both revisions at once", "No revision at all"],
+  "answer": 0,
+  "why": "The Precise entry honors the saved pin, so Rev A loads and Rev B is not shown."},
+ {"q": "Same setup, but the rule has no Precise entry (Working; Any Status). What shows?",
+  "options": ["Rev A, since it is pinned", "Rev A, since it is released", "Nothing is loaded at all", "Rev B, the rule picks it"],
+  "answer": 3,
+  "why": "Without a Precise entry the pin is ignored, and Working comes first in the rule, so Rev B loads."},
+ {"q": "You make Car precise. What happens to the BOM of its sub-assembly Axle?",
+  "options": ["Becomes precise right away", "Becomes precise on release", "Keeps its own setting", "Becomes imprecise instead"],
+  "answer": 2,
+  "why": "Each sub-assembly has its own precision setting, so Axle stays as it was (secondary sources, see section 3)."},
+ {"q": "Which structure suits a frozen, released production configuration?",
+  "options": ["Imprecise, newest working wins", "Precise, revisions saved in BOM", "Imprecise, rule never changes", "Neither can freeze a structure"],
+  "answer": 1,
+  "why": "Precise keeps exact saved revisions, so new revisions do not change what the structure shows."}
+]
+</script>
+<script src="../assets/quiz.js"></script>
+
+<h2>Read next</h2>
+<p>Primary source: the Siemens Designcenter blog post linked in section 4, then Siemens KB <a href="https://support.sw.siemens.com/en-US/okba/PL8002610/Revision-rule-Precise-only-does-not-give-expected-result/index.html">PL8002610</a> on the Precise Only rule (open in a browser). Next lesson (planned): the release workflow that puts a status on a revision.</p>
+
+<footer>Stuck? Ask your teacher (me): why a pin is ignored, how precision interacts with release, or what your site's toggle looks like. Tell me what you found in the hands-on steps.</footer>
+</main></body></html>

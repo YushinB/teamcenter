@@ -1,0 +1,21 @@
+/* Styles for ruleorder.js */
+#ro{margin:1.5em 0;border:1px solid var(--rule);border-radius:10px;background:#fff;padding:1em;font-family:system-ui,sans-serif}
+#ro button{font:inherit;cursor:pointer}
+.ro-bar{display:flex;flex-wrap:wrap;gap:.4em;align-items:center;margin:.6em 0}
+.ro-lab{font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:.2em}
+.ro-bar button{padding:.3em .7em;border:1px solid var(--rule);border-radius:999px;background:#fbfaf7;font-size:.82rem}
+.ro-bar button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ro-list{margin:.6em 0;padding-left:1.4em}
+.ro-entry{padding:.5em .6em;border:2px solid var(--rule);border-radius:6px;margin:.35em 0;font-size:.88rem}
+.ro-entry.win{border-color:var(--accent);background:#e6f3f3}
+.ro-entry.skipped{opacity:.45}
+.ro-help{color:var(--muted)}
+.ro-ctl{display:block;margin-top:.3em}
+.ro-ctl button{padding:.1em .55em;border:1px solid var(--rule);border-radius:4px;background:#fff;margin-right:.25em}
+.ro-tag{font-size:.75rem;font-weight:700;color:var(--accent);margin-top:.2em}
+.ro-chips{display:flex;flex-wrap:wrap;gap:.4em;margin:.6em 0}
+#ro .chip{padding:.4em .7em;border:2px solid var(--rule);border-radius:6px;font-size:.82rem}
+#ro .chip.rel{background:#eaf6ee}#ro .chip.wrk{background:#fdf6df}
+#ro .chip.pick{border-color:var(--accent);box-shadow:0 0 0 2px #bfe0e1;font-weight:700}
+.ro-prec{font-size:.85rem;color:var(--muted);display:block;margin:.4em 0}
+.ro-out{font:600 1rem Georgia,serif;margin:.6em 0 0}

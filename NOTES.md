@@ -24,3 +24,6 @@
 - Learner's Teamcenter instance is almost all English: do not suggest JP-locale verification; verify JA terms via Japanese colleagues/customers or Siemens JP pages.
 
 - User pastes Vietnamese course-slide notes as source material (2026-12-01). Keep lessons in English, cite as "your course slides", and flag claims not yet matched to Siemens docs.
+
+- Research order (2026-12-02, also in CLAUDE.md): query NotebookLM (Siemens Teamcenter PLM Knowledge Base) first; web search only if it lacks the answer.
+- 2026-12-03: user really liked the video vo7GfshuFq4 for explaining definitions as simply as possible with one concrete example (light bulbs). Teach definitions that way: plain words, one running example, then rules.

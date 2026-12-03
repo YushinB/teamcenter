@@ -1,0 +1,16 @@
+/* Styles for precision.js */
+#pv{margin:1.5em 0;border:1px solid var(--rule);border-radius:10px;background:#fff;padding:1em;font-family:system-ui,sans-serif;font-size:.9rem}
+#pv button{font:inherit;cursor:pointer;padding:.2em .7em;border:1px solid var(--rule);border-radius:6px;background:#fbfaf7;margin-right:.4em}
+#pv button:hover:not(:disabled){border-color:var(--accent)}
+#pv button:disabled{opacity:.4;cursor:default}
+.pv-bar{display:flex;flex-wrap:wrap;gap:.6em;align-items:center;margin-bottom:.8em}
+.pv-bar select{font:inherit;max-width:100%}
+.pv-row{border:2px solid var(--rule);border-radius:8px;padding:.5em .7em;margin:.45em 0}
+.pv-main{display:flex;flex-wrap:wrap;gap:.6em;align-items:center}
+.pv-chip{padding:.1em .6em;border-radius:999px;border:1px solid var(--rule);font-size:.8rem}
+.pv-chip.rel{background:#eaf6ee}.pv-chip.wrk{background:#fdf6df}
+.pv-tag{font-size:.8rem;color:var(--muted)}
+.pv-tag.drift{color:var(--bad);font-weight:600}
+.pv-ctl{margin-top:.4em;font-size:.82rem}
+.pv-ctl label{margin-right:.8em}
+.pv-msg{font:600 .95rem Georgia,serif;margin:.8em 0 0;color:var(--accent)}

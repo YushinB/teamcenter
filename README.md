@@ -33,6 +33,10 @@ Các bài học sử dụng JavaScript và CSS cục bộ trong `assets/`; khôn
 | [0004-opening-and-viewing-product-structures.html](lessons/0004-opening-and-viewing-product-structures.html) | Teamcenter: mở và xem cấu trúc sản phẩm |
 | [0005-four-tier-request-flow.html](lessons/0005-four-tier-request-flow.html) | Teamcenter: luồng yêu cầu qua kiến trúc bốn tầng |
 | [0006-revision-control-and-revision-rules.html](lessons/0006-revision-control-and-revision-rules.html) | Teamcenter: revision control và revision rules |
+| [0007-revision-rule-entries-first-match-wins.html](lessons/0007-revision-rule-entries-first-match-wins.html) | Teamcenter: revision rule là danh sách entry có thứ tự, entry khớp đầu tiên thắng |
+| [0008-revision-rule-visualized.html](lessons/0008-revision-rule-visualized.html) | Teamcenter: revision rule dạng hình, step-through + infographic từ NotebookLM |
+| [0009-precise-and-imprecise.html](lessons/0009-precise-and-imprecise.html) | Teamcenter: precise vs imprecise, BOM lưu gì, sandbox khóa/trôi revision |
+| [0010-revision-effectivity-ranges.html](lessons/0010-revision-effectivity-ranges.html) | Teamcenter: revision effectivity (khoảng ngày / số unit, End Item, open-ended), timeline tương tác |
 
 ## Cấu trúc thư mục
 

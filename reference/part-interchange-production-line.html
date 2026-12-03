@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visual: Part short on the production line</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+.flow{text-align:center}
+.box{border:3px solid currentColor;border-radius:14px;padding:12px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.cols .box h3{margin:.2em 0}
+.alt{color:#1f6fd1}.sub{color:#16803a}.rep{color:#c2410c}
+.line{display:flex;justify-content:space-between;border:1px solid currentColor;border-radius:6px;padding:4px 8px;margin:4px 0}
+.off{opacity:.4}
+.arrow{font-size:1.8rem;text-align:center;margin:6px 0}
+</style></head>
+<body><main>
+<div class="kicker">Teamcenter visual · teaching scenario</div>
+<h1>Part A is short on the line. Can we use Part B?</h1>
+
+<div class="flow">
+<div class="box">Station needs <b>A</b> → bin is <b>empty</b> → <b>B</b> is in stock</div>
+<div class="arrow">↓</div>
+<div class="box"><b>Where should B be allowed instead of A?</b></div>
+<div class="arrow">↙ ↓ ↘</div>
+</div>
+
+<div class="cols">
+<section class="box alt">
+<div>EVERYWHERE</div><h3>Global alternate</h3>
+<div class="line"><span>Cart: A</span><span>B ok ✓</span></div>
+<div class="line"><span>Trolley: A</span><span>B ok ✓</span></div>
+<div class="line"><span>Rack: A</span><span>B ok ✓</span></div>
+<ul><li>Set on the part (Item)</li><li>A stays in the BOM</li><li>One-way: B for A, not A for B</li><li>Not chained, not shared</li></ul>
+</section>
+<section class="box sub">
+<div>ONLY HERE</div><h3>Substitute</h3>
+<div class="line"><span>Cart: A</span><span>B ok ✓</span></div>
+<div class="line off"><span>Trolley: A</span><span>no</span></div>
+<div class="line off"><span>Rack: A</span><span>no</span></div>
+<ul><li>Set on one BOM line (occurrence)</li><li>A stays in the BOM</li><li>Several substitutes allowed</li><li>They share that line's attributes</li></ul>
+</section>
+<section class="box rep">
+<div>CHANGE THE DESIGN</div><h3>Replace</h3>
+<div class="line"><span>Cart: <s>A</s> → <b>B</b></span><span>edited</span></div>
+<div class="line off"><span>Trolley: A</span><span>unchanged</span></div>
+<div class="line off"><span>Rack: A</span><span>unchanged</span></div>
+<ul><li>Edits the structure where you do it</li><li>A leaves that line</li><li>Controlled route: change request</li><li>Effectivity: from which date or unit</li></ul>
+</section>
+</div>
+
+<p class="box flow"><b>Anywhere → alternate. Only here → substitute. New design → replace.</b></p>
+
+<p class="note"><b>Sources.</b> <b>NotebookLM:</b> alternate and substitute scope and rules (a video transcript in the notebook, publisher not verified as Siemens); change requests, incorporation dates or units, and effectivity (general material, not tied to part replacement). <b>Secondary:</b> that Replace edits the structure (see <a href="part-interchange.html">the cheat sheet</a>). <b>My teaching inference:</b> the shortage scenario and pairing Replace with change request and effectivity. <b>Not covered by the notebook:</b> what the shop floor does during a live stockout, temporary deviation or concession approval, and how alternates carry into the MBOM. Check your company's process.</p>
+<footer>Related: <a href="../lessons/0011-alternates-substitutes-replace.html">Lesson 11</a></footer>
+</main></body></html>
